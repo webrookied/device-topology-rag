@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电脑配置清单 × 最优选搭配 · RAG 演示</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e4e7ec;--text:#1f2329;--muted:#6b7280;--blue:#2563eb;--teal:#0d9488;--amber:#b45309;--amber-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:24px 20px 56px}
+h1{font-size:22px;font-weight:600;margin:0 0 5px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.badge{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:4px 10px;font-size:12px;color:var(--muted)}
+.badge b{color:var(--text);font-weight:600}
+.notice{background:var(--amber-bg);border:1px solid #fcd34d;color:var(--amber);border-radius:8px;padding:9px 13px;font-size:12.5px;margin-bottom:14px;line-height:1.7}
+.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}
+.toolbar input[type=text]{border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:12.5px;width:200px;outline:none;font-family:inherit}
+.toolbar input[type=text]:focus{border-color:var(--blue)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 11px;font-size:12px;cursor:pointer;color:var(--text);font-family:inherit}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{color:#fff;opacity:.9}
+.btn.hot{background:#fff1f6;border-color:#f9c2dc;color:#be185d}
+.btn.hot:hover{border-color:#db2777;color:#be185d}
+.chk{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.sep{width:1px;height:20px;background:var(--line)}
+.main{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.card-hd{padding:9px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card-hd h2{font-size:13px;font-weight:600;margin:0}
+.card-hd span{font-size:11.5px;color:var(--muted)}
+.card-hd.focal{background:#eef4ff;border-bottom-color:#d7e3ff}
+.card-hd.focal h2{color:#1d4ed8;font-size:14px}
+#topo{width:100%;height:640px;display:block;background:#fcfdff;cursor:grab;touch-action:none}
+#topo.dragging{cursor:grabbing}
+#topo .band{fill:#f9fbff;stroke:#e6ecf5;stroke-width:1}
+#topo .band.alt{fill:#f6f8fc}
+#topo .band.clickable{cursor:pointer}
+#topo .band.clickable:hover{stroke:#93b4f7;stroke-width:2}
+#topo .band-rule{stroke:#e2e8f0;stroke-width:1}
+#topo .band-hd{font-size:18px;font-weight:600;fill:#1e3a8a;text-anchor:middle}
+#topo .band-sub{font-size:11.5px;fill:#7c8ba1;text-anchor:middle}
+#topo .chain{stroke:#a9c4f5;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#topo .edge{stroke:#c9d5e4;stroke-width:1.2px;fill:none;opacity:.42}
+#topo .edge.on{stroke:#2563eb;stroke-width:2.6px;opacity:1}
+#topo .edge.off{opacity:.07}
+#topo .cardbg{fill:#fff;stroke:#cbd5e1;stroke-width:1.2}
+#topo .accent{stroke:none}
+#topo .tn{cursor:move}
+#topo .tn:hover .cardbg{stroke:#64748b}
+#topo .tn.sel .cardbg{stroke:#2563eb;stroke-width:2.8}
+#topo .tn.hl .cardbg{stroke:#0d9488;stroke-width:2.8}
+#topo .tn.found .cardbg{stroke:#db2777;stroke-width:3}
+#topo .tn.dim{opacity:.28}
+#topo .c1{font-size:16px;font-weight:600;fill:#1f2937}
+#topo .cid{font:11px ui-monospace,Consolas,monospace;fill:#94a3b8;text-anchor:end}
+#topo .c2{font-size:13.5px;fill:#475569}
+#topo .c3{font-size:12px;fill:#7b8798}
+.legend{padding:8px 13px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.right{display:flex;flex-direction:column;gap:14px}
+.detail{padding:12px 14px;max-height:310px;overflow:auto;font-size:12.5px}
+.detail h3{font-size:14px;margin:0 0 3px;font-weight:600}
+.pid{font:11px ui-monospace,Consolas,monospace;color:var(--muted)}
+table.kv{width:100%;border-collapse:collapse;margin:9px 0}
+table.kv td{padding:3px 6px;border-bottom:1px solid #f0f2f5;font-size:12px}
+table.kv td:first-child{color:var(--muted);width:88px}
+.sec-t{font-size:11px;color:var(--muted);margin:11px 0 5px;text-transform:uppercase;letter-spacing:.4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--line);background:#fafbfc;border-radius:6px;padding:3px 7px;font-size:11.5px;cursor:pointer;color:var(--blue)}
+.chip:hover{border-color:var(--blue)}
+.chip.doc{cursor:default;color:var(--text)}
+.chip.pair{background:#fff1f6;border-color:#f9c2dc;color:#be185d}
+.empty{color:var(--muted);font-size:12px;line-height:1.7}
+.qa-body{padding:11px 13px;max-height:520px;overflow:auto}
+.qa-label{font-size:11px;color:var(--blue);font-weight:500;letter-spacing:.3px;margin:0 0 7px}
+.sugs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.qrow{display:flex;gap:8px;margin-bottom:10px;background:#f4f8ff;border:1px solid #d7e3ff;border-radius:10px;padding:9px}
+.qrow input{flex:1;border:1px solid #c8d9f8;border-radius:7px;padding:9px 11px;font-size:13px;outline:none;font-family:inherit;background:#fff}
+.qrow input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.qrow .btn.primary{padding:9px 18px;font-size:13px;font-weight:500;border-radius:7px}
+.pipe{margin:10px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.pipe details{border-bottom:1px solid var(--line)}
+.pipe details:last-child{border-bottom:none}
+.pipe summary{padding:6px 10px;font-size:12px;cursor:pointer;background:#fafbfc;list-style:none}
+.pipe summary::-webkit-details-marker{display:none}
+.pipe summary:before{content:"▸ ";color:var(--muted)}
+.pipe details[open] summary:before{content:"▾ "}
+.pipe .pd{padding:8px 11px;font-size:11.5px;color:#475569;line-height:1.75}
+.pipe .pd code{font:11px ui-monospace,Consolas,monospace;background:#f1f5f9;padding:1px 4px;border-radius:3px}
+.hitrow{display:flex;gap:7px;align-items:baseline;padding:3px 0;border-bottom:1px dashed #eef1f4}
+.hitrow:last-child{border-bottom:none}
+.score{font:11px ui-monospace,Consolas,monospace;color:var(--teal);min-width:38px}
+.tag{font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted)}
+.tag.dev{color:#b45309;border-color:#fcd34d;background:#fffbeb}
+.answer-hd{font-size:11.5px;color:var(--blue);font-weight:500;margin:12px 0 5px;display:flex;align-items:center;gap:6px}
+.answer-hd:before{content:"";width:3px;height:13px;background:var(--blue);border-radius:2px}
+.answer{border:1px solid #d7e3ff;border-left:3px solid var(--blue);border-radius:8px;padding:11px 13px;font-size:13px;white-space:pre-wrap;line-height:1.8;min-height:62px;background:#f8fbff;box-shadow:0 1px 2px rgba(37,99,235,.06)}
+.typing{color:var(--muted);font-size:12px}
+.cites{margin-top:9px}
+.cite-lab{font-size:11px;color:var(--muted);margin-bottom:5px}
+details.cite{border:1px solid var(--line);border-radius:7px;padding:6px 9px;margin-bottom:5px;background:#fafbfc;font-size:11.5px}
+details.cite summary{cursor:pointer;color:var(--blue);list-style:none}
+details.cite summary::-webkit-details-marker{display:none}
+details.cite summary:before{content:"▸ ";color:var(--muted)}
+details.cite[open] summary:before{content:"▾ "}
+details.cite pre{margin:7px 0 1px;white-space:pre-wrap;font:11.5px/1.7 inherit;color:#475569}
+.latency{margin-top:7px;font-size:11px;color:var(--muted)}
+.bottom{margin-top:16px;display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.42);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal[hidden]{display:none}
+.modal-box{background:#fff;border:1px solid var(--line);border-radius:14px;width:min(880px,100%);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(15,23,42,.22)}
+.modal-hd{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fafbfc;border-radius:14px 14px 0 0}
+.modal-hd h2{font-size:15px;font-weight:600;margin:0}
+.modal-hd h2 span{font-size:11.5px;color:var(--muted);font-weight:400;margin-left:9px}
+.modal-x{border:none;background:#eef1f5;border-radius:7px;width:28px;height:28px;font-size:17px;line-height:1;cursor:pointer;color:#475569}
+.modal-x:hover{background:#e0e5ec}
+.modal-body{padding:16px 18px 20px;overflow:auto;position:relative}
+.bestline{background:#fff1f6;border:1px solid #f9c2dc;color:#9d174d;border-radius:9px;padding:9px 12px;font-size:12.5px;font-weight:600;margin-bottom:14px;line-height:1.7}
+.bestline.plain{background:#f0f7ff;border-color:#c8d9f8;color:#1d4ed8;font-weight:500}
+.gl-h{font-size:13px;font-weight:600;margin:16px 0 6px;color:#1e3a8a;display:flex;align-items:baseline;gap:8px}
+.gl-h:first-of-type{margin-top:0}
+.gl-h small{font-size:11.5px;font-weight:400;color:var(--muted)}
+table.lst,table.pt,table.h{width:100%;border-collapse:collapse;font-size:12px}
+table.lst th,table.pt th,table.h th{text-align:left;color:var(--muted);font-weight:600;padding:6px;border-bottom:1px solid var(--line);font-size:11px;white-space:nowrap}
+table.lst td,table.pt td,table.h td{padding:6px;border-bottom:1px solid #f0f2f5}
+table.lst tr:last-child td,table.pt tr:last-child td,table.h tr:last-child td{border-bottom:none}
+table.pt tr.best{background:#fff7fb}
+table.pt tr.best td{font-weight:600;color:#9d174d}
+table.pt td{font-size:11.5px}
+.loc{border:1px solid #c8d9f8;background:#f4f8ff;color:var(--blue);border-radius:5px;padding:2px 8px;font-size:11px;cursor:pointer}
+.loc:hover{border-color:var(--blue)}
+.pnote{margin:14px 0 0;padding:10px 12px;background:#f8fafc;border-left:3px solid #94a3b8;border-radius:6px;font-size:12px;color:#475569;line-height:1.8}
+.hist{padding:10px 13px;max-height:290px;overflow:auto}
+table.h{font-size:11.5px}
+table.h .q-link{color:var(--blue);cursor:pointer}
+.info{padding:0;font-size:12.5px;line-height:1.85}
+.info h3{font-size:13px;margin:14px 0 6px;font-weight:600}
+.info h3:first-child{margin-top:0}
+.info table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+.info td,.info th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+.info th{color:var(--muted);font-weight:600}
+footer{margin-top:18px;color:var(--muted);font-size:11.5px;line-height:1.8}
+@media(max-width:1080px){.main,.bottom{grid-template-columns:1fr}#topo{height:520px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="h1">电脑配置清单 × 最优选搭配 · RAG 演示</h1>
+<p class="sub" id="sub"></p>
+<div class="badges" id="badges"></div>
+<div class="notice" id="notice"></div>
+
+<div class="toolbar">
+  <button class="btn hot" id="openPairs">★ 搭配最优选</button>
+  <button class="btn" id="openList">配置清单</button>
+  <span class="sep"></span>
+  <input type="text" id="search"><button class="btn" id="go">定位</button>
+  <span class="sep"></span>
+  <span id="voltf"></span>
+  <span class="sep"></span>
+  <button class="btn" id="zin">＋</button><button class="btn" id="zout">－</button><button class="btn" id="zreset">复位视图</button>
+  <button class="btn" id="zlayout">恢复布局</button>
+  <span class="sep"></span>
+  <button class="btn openinfo" id="infoBtn">数据说明与检索链路</button>
+  <button class="btn primary" id="demo">▶ 自动演示 RAG 链路</button>
+</div>
+
+<div class="main">
+  <div class="card">
+    <div class="card-hd"><h2 id="graphTitle">配置清单链路图</h2><span id="graphhint"></span></div>
+    <svg id="topo" viewBox="0 0 1160 760" role="img">
+      <g id="viewport"><g id="bands"></g><g id="edges"></g><g id="nodes"></g></g>
+    </svg>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="right">
+    <div class="card">
+      <div class="card-hd"><h2>配置详情</h2><span id="dmeta">点击任意配置卡片</span></div>
+      <div class="detail" id="detail"><div class="empty">选中配置卡片后显示：完整性能参数、装机连接、关联语料文档、故障记录与 CPU × 显卡推荐搭配。</div></div>
+    </div>
+    <div class="card">
+      <div class="card-hd focal"><h2>RAG 问答链路</h2><span>① 上下文 → ② 检索 → ③ Prompt → ④ 答案 → ⑤ 引用/高亮</span></div>
+      <div class="qa-body">
+        <div class="qa-label" id="qaLabel"></div>
+        <div class="sugs" id="sugs"></div>
+        <div class="qrow"><input id="q"><button class="btn primary" id="send">发送</button></div>
+        <div id="pipe"></div>
+        <div class="answer-hd" id="answerLabel"></div>
+        <div class="answer" id="answer"><span class="typing">等待提问。试试「CPU 和显卡怎么搭配最优选？」「650W 电源够不够？」——答案只会引用检索命中的真实片段。</span></div>
+        <div class="cites" id="cites"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="card">
+    <div class="card-hd"><h2 id="histLabel"></h2><span id="histHint"></span><button class="btn openinfo">数据说明与检索链路</button></div>
+    <div class="hist" id="hist"></div>
+  </div>
+</div>
+
+<footer id="footer"></footer>
+</div>
+
+<div class="modal" id="listModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="listTitle">
+    <div class="modal-hd"><h2 id="listTitle"></h2><button class="modal-x" data-close aria-label="关闭">×</button></div>
+    <div class="modal-body" id="listBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="pairModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="pairTitle">
+    <div class="modal-hd"><h2 id="pairTitle"></h2><button class="modal-x" data-close aria-label="关闭">×</button></div>
+    <div class="modal-body" id="pairBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-hd"><h2 id="modalTitle"></h2><button class="modal-x" data-close aria-label="关闭">×</button></div>
+    <div class="modal-body info" id="info"></div>
+  </div>
+</div>
+
+<script id="payload" type="application/json">__DATA_JSON__</script>
+<script>
+const D=JSON.parse(document.getElementById('payload').textContent),M=D.meta;
+const TYPE=M.types,ATTR=M.attrs,VC=M.colors,CATS=M.cats;
+const VW=1160,VH=760;
+const $=id=>document.getElementById(id);
+const SVGNS='http://www.w3.org/2000/svg';
+const el=(n,a)=>{const e=document.createElementNS(SVGNS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cut=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+const ix=new Map(D.nodes.map((n,i)=>[n.id,i]));
+const fill=(tpl,name)=>tpl.replace(/\{name\}/g,name);
+
+/* ---------- theme copy ---------- */
+document.title=M.title;$('h1').textContent=M.title;$('sub').textContent=M.sub;
+$('graphTitle').textContent=M.graphTitle;$('graphhint').textContent=M.graphHint;
+$('search').placeholder=M.searchHint;$('q').placeholder=M.qPlaceholder;
+$('qaLabel').textContent=M.qaLabel;$('answerLabel').textContent=M.answerLabel;
+$('histLabel').textContent=M.histLabel;$('histHint').textContent=M.histHint;
+$('infoBtn').textContent=M.modalTitle;
+$('modalTitle').innerHTML=esc(M.modalTitle)+' <span>'+esc(M.modalSub)+'</span>';
+$('listTitle').innerHTML=esc(M.listTitle)+' <span>'+esc(M.listSub)+'</span>';
+$('pairTitle').innerHTML=esc(M.pairTitle)+' <span>'+esc(M.pairSub)+'</span>';
+$('footer').innerHTML=M.footer;$('notice').innerHTML=M.notice;$('info').innerHTML=M.infoHtml;
+$('voltf').innerHTML=M.groups.map(g=>`<label class="chk"><input type="checkbox" data-g="${esc(g)}" checked> ${esc(g)}</label>`).join(' ');
+$('badges').innerHTML=[['配置规模',D.stats.nodes+' 项 / '+D.stats.groups+' 组 / '+D.stats.edges+' 连接'],
+                       ['语料',D.stats.docs+' 文档 / '+D.stats.chunks+' chunks'],
+                       ['设备标注片段',D.stats.devTagged+' 条'],...M.badgeExtra]
+                      .map(([a,b])=>`<span class="badge">${a} <b>${b}</b></span>`).join('');
+$('legend').innerHTML=Object.entries(VC).map(([v,c])=>`<span><i class="dot" style="background:${c.f};border:1.5px solid ${c.s}"></i>${esc(v)}</span>`).join('')+'<span>'+M.legendNote+'</span>';
+
+/* ---------- configuration-list graph ---------- */
+const svg=$('topo'),VG=$('viewport'),GB=$('bands'),GE=$('edges'),GN=$('nodes');
+svg.setAttribute('aria-label',M.graphAria);
+const P=D.nodes.map(n=>({x:n.x,y:n.y})),INIT=D.nodes.map(n=>({x:n.x,y:n.y}));
+let view={x:0,y:0,k:1},nodeEls=[],edgeEls=[],bandEls=[],sel=null,busy=false,timer=null;
+function apply(){
+ VG.setAttribute('transform',`translate(${view.x},${view.y}) scale(${view.k})`);
+ $('graphhint').textContent=`${M.dragHint} ${view.k.toFixed(1)}×`;
+}
+function edgeD(ia,ib){
+ const a=P[ia],b=P[ib],dx=b.x-a.x,s=dx>=0?1:-1;
+ if(Math.abs(dx)<40){
+  const bow=70;
+  return `M${a.x},${a.y+40} C${a.x+bow*s},${a.y+40} ${b.x+bow*s},${b.y-40} ${b.x},${b.y-40}`;
+ }
+ const x1=a.x+80*s,x2=b.x-80*s,mx=(x1+x2)/2;
+ return `M${x1},${a.y} C${mx},${a.y} ${mx},${b.y} ${x2},${b.y}`;
+}
+function syncEdges(i){
+ edgeEls.forEach(e=>{
+  if(i!==undefined&&e.a!==D.nodes[i].id&&e.b!==D.nodes[i].id)return;
+  e.el.setAttribute('d',edgeD(ix.get(e.a),ix.get(e.b)));
+ });
+}
+D.edges.forEach(([a,b])=>{
+ const ia=ix.get(a),ib=ix.get(b);if(ia===undefined||ib===undefined)return;
+ const p=el('path',{d:edgeD(ia,ib),class:'edge','vector-effect':'non-scaling-stroke'});
+ GE.appendChild(p);edgeEls.push({el:p,a,b});
+});
+M.groups.forEach((g,gi)=>{
+ const cx=M.colX[gi],c=VC[g]||{s:'#64748b',f:'#f8fafc'};
+ const bg=el('g',{'data-band':gi});
+ bg.appendChild(el('rect',{x:cx-88,y:96,width:176,height:632,rx:14,class:'band'+(gi%2?' alt':'')+' clickable','data-open':g}));
+ bg.appendChild(el('rect',{x:cx-88,y:96,width:176,height:34,rx:14,fill:c.f,opacity:.6,class:'clickable','data-open':g}));
+ const t=el('text',{x:cx,y:134,class:'band-hd','data-open':g});t.textContent=String(gi+1).padStart(2,'0')+'  '+g;bg.appendChild(t);
+ const s=el('text',{x:cx,y:157,class:'band-sub','data-open':g});s.textContent=cut(M.groupDesc[g]||'',22);bg.appendChild(s);
+ bg.appendChild(el('line',{x1:cx-70,y1:174,x2:cx+70,y2:174,class:'band-rule'}));
+ GB.appendChild(bg);bandEls.push(bg);
+ if(gi<M.groups.length-1){
+  const mx=(M.colX[gi]+M.colX[gi+1])/2;
+  GB.appendChild(el('path',{d:`M${mx-5},402 L${mx+3},410 L${mx-5},418`,class:'chain'}));
+ }
+});
+D.nodes.forEach((n,i)=>{
+ const c=VC[n.volt]||{s:'#64748b',f:'#f8fafc'};
+ const g=el('g',{class:'tn','data-i':i,transform:`translate(${P[i].x},${P[i].y})`});
+ g.appendChild(el('rect',{x:-80,y:-40,width:160,height:80,rx:10,class:'cardbg'}));
+ g.appendChild(el('rect',{x:-80,y:-30,width:4,height:60,rx:2,class:'accent',fill:c.s}));
+ const a=el('text',{x:-68,y:-16,class:'c1'});a.textContent=cut(n.label,10);g.appendChild(a);
+ const b=el('text',{x:70,y:-16,class:'cid'});b.textContent=n.id;g.appendChild(b);
+ const d=el('text',{x:-68,y:4,class:'c2'});d.textContent=cut(n.sub,18);g.appendChild(d);
+ const e=el('text',{x:-68,y:23,class:'c3'});e.textContent=cut(n.spec,22);g.appendChild(e);
+ const ti=el('title',{});ti.textContent=`${n.name} · ${TYPE[n.type]||n.type} · ${n.group} · ${n.id}（可拖动）`;g.appendChild(ti);
+ GN.appendChild(g);nodeEls.push(g);
+});
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();const mx=(e.clientX-r.left)/r.width*VW,my=(e.clientY-r.top)/r.height*VH;const old=view.k,nk=Math.max(.5,Math.min(4,old*(e.deltaY<0?1.2:1/1.2)));view.x=mx-(mx-view.x)*(nk/old);view.y=my-(my-view.y)*(nk/old);view.k=nk;apply();},{passive:false});
+let dragView=null,dragNode=null;
+svg.addEventListener('mousedown',e=>{
+ const g=e.target.closest('.tn');
+ if(g)dragNode={i:+g.dataset.i,sx:e.clientX,sy:e.clientY,ox:P[+g.dataset.i].x,oy:P[+g.dataset.i].y,moved:false};
+ else if(!e.target.closest('[data-open]'))dragView={sx:e.clientX,sy:e.clientY,x:view.x,y:view.y};
+ else return;
+ svg.classList.add('dragging');e.preventDefault();
+});
+window.addEventListener('mousemove',e=>{
+ const r=svg.getBoundingClientRect();
+ if(dragNode){
+  if(Math.abs(e.clientX-dragNode.sx)+Math.abs(e.clientY-dragNode.sy)>3)dragNode.moved=true;
+  if(dragNode.moved){
+   const dx=(e.clientX-dragNode.sx)/r.width*VW/view.k,dy=(e.clientY-dragNode.sy)/r.height*VH/view.k;
+   P[dragNode.i].x=Math.max(80,Math.min(VW-80,dragNode.ox+dx));
+   P[dragNode.i].y=Math.max(60,Math.min(VH-50,dragNode.oy+dy));
+   nodeEls[dragNode.i].setAttribute('transform',`translate(${P[dragNode.i].x},${P[dragNode.i].y})`);
+   syncEdges(dragNode.i);
+  }
+ }else if(dragView){
+  view.x=dragView.x+(e.clientX-dragView.sx)/r.width*VW;
+  view.y=dragView.y+(e.clientY-dragView.sy)/r.height*VH;apply();
+ }
+});
+window.addEventListener('mouseup',()=>{
+ if(dragNode&&!dragNode.moved)selectNode(dragNode.i,false);
+ dragNode=null;dragView=null;svg.classList.remove('dragging');
+});
+GB.addEventListener('click',e=>{
+ const t=e.target.closest('[data-open]');if(!t)return;
+ openList(t.getAttribute('data-open'));
+});
+function markEdges(){
+ edgeEls.forEach(e=>{
+  e.el.classList.remove('on','off');
+  if(sel!==null){const id=D.nodes[sel].id;e.el.classList.add((e.a===id||e.b===id)?'on':'off');}
+ });
+}
+function center(i){view.k=1.5;view.x=VW/2-P[i].x*view.k;view.y=VH/2-P[i].y*view.k;apply();}
+$('zin').onclick=()=>{view.k=Math.min(4,view.k*1.25);apply();};
+$('zout').onclick=()=>{view.k=Math.max(.5,view.k/1.25);apply();};
+$('zreset').onclick=()=>{view={x:0,y:0,k:1};apply();};
+$('zlayout').onclick=()=>{P.forEach((p,i)=>{p.x=INIT[i].x;p.y=INIT[i].y;nodeEls[i].setAttribute('transform',`translate(${p.x},${p.y})`);});syncEdges();};
+function filterGraph(){
+ const on=new Set([...document.querySelectorAll('[data-g]:checked')].map(c=>c.dataset.g));
+ nodeEls.forEach((g,i)=>g.style.display=on.has(D.nodes[i].group)?'':'none');
+ bandEls.forEach((b,i)=>b.style.display=on.has(M.groups[i])?'':'none');
+ edgeEls.forEach(e=>{const na=D.nodes[ix.get(e.a)],nb=D.nodes[ix.get(e.b)];e.el.style.display=(on.has(na.group)&&on.has(nb.group))?'':'none';});
+}
+document.querySelectorAll('[data-g]').forEach(c=>c.onchange=filterGraph);
+function locate(){const s=$('search').value.trim().toLowerCase();if(!s)return;nodeEls.forEach(g=>g.classList.remove('found'));const i=D.nodes.findIndex(n=>n.id.toLowerCase().includes(s)||n.name.toLowerCase().includes(s)||n.label.toLowerCase().includes(s));if(i<0){$('dmeta').textContent='未找到匹配配置';return;}nodeEls[i].classList.add('found');selectNode(i,true);}
+
+/* ---------- modals: BOM list + best-match matrix ---------- */
+function closeAll(){document.querySelectorAll('.modal').forEach(m=>m.hidden=true);}
+function openList(focusGroup){
+ $('listBody').innerHTML='<div class="bestline plain">'+esc(M.listBest)+'</div>'+M.groups.map((g,gi)=>{
+  const rows=D.nodes.filter(n=>n.group===g);
+  return `<div class="gl-h" data-grow="${esc(g)}">${String(gi+1).padStart(2,'0')} ${esc(g)} <small>${esc(M.groupDesc[g]||'')} · ${rows.length} 项</small></div>`+
+   '<table class="lst"><tr><th>#</th><th>配置项</th><th>编号</th><th>关键参数</th><th>操作</th></tr>'+
+   rows.map(n=>`<tr><td>${n.seq}</td><td>${esc(n.name)}</td><td class="pid">${esc(n.id)}</td><td>${esc(n.spec||'—')}</td><td><button class="loc" data-locate="${esc(n.id)}">定位</button></td></tr>`).join('')+'</table>';
+ }).join('');
+ $('listModal').hidden=false;
+ if(focusGroup){const h=[...$('listBody').querySelectorAll('[data-grow]')].find(x=>x.dataset.grow===focusGroup);if(h)$('listBody').scrollTop=h.offsetTop-10;}
+ $('listBody').querySelectorAll('[data-locate]').forEach(b=>b.onclick=()=>{const j=ix.get(b.dataset.locate);closeAll();if(j!==undefined)selectNode(j,true);});
+}
+function openPairs(){
+ $('pairBody').innerHTML='<div class="bestline">'+esc(M.pairBest)+'</div>'+
+  '<table class="pt"><tr>'+M.pairCols.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr>'+
+  D.pairs.map(p=>{
+   const vals=[p.cpu,p.gpu,p.use,p.fps+'fps',p.bottleneck,p.watt+'W',p.psu,p.score+'/5',p.verdict];
+   return `<tr${p.verdict.indexOf('★')>=0?' class="best"':''}>`+vals.map(v=>`<td>${esc(v)}</td>`).join('')+'</tr>';
+  }).join('')+'</table><div class="pnote">'+esc(M.pairNote)+'</div>';
+ $('pairModal').hidden=false;
+}
+$('openList').onclick=()=>openList();
+$('openPairs').onclick=openPairs;
+document.querySelectorAll('.openinfo').forEach(b=>b.onclick=()=>{$('modal').hidden=false;});
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.hidden=true;}));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').hidden=true);
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
+
+/* ---------- detail ---------- */
+function selectNode(i,doCenter){
+ sel=i;const n=D.nodes[i];
+ nodeEls.forEach((g,j)=>g.classList.toggle('sel',j===i));markEdges();
+ $('dmeta').textContent=`${n.id} · ${n.group} 第 ${n.seq} 项 · 连接 ${n.nb.length} 个 · 关联文档 ${n.docs.length} 份`;
+ let html=`<h3>${esc(n.name)}</h3><div class="pid">${esc(n.id)} · ${TYPE[n.type]||n.type}</div><table class="kv">`;
+ html+=`<tr><td>${esc(M.voltLabel)}</td><td>${esc(n.group)}</td></tr><tr><td>配置类型</td><td>${TYPE[n.type]||n.type}</td></tr>`;
+ for(const k in n.attrs)html+=`<tr><td>${ATTR[k]||k}</td><td>${esc(n.attrs[k])}</td></tr>`;
+ html+='</table><div class="sec-t">'+esc(M.neighborLabel)+'</div><div class="chips">';
+ html+=n.nb.length?n.nb.map(id=>`<span class="chip" data-jump="${esc(id)}">${esc(id)}</span>`).join(''):'<span class="empty">无</span>';
+ html+='</div><div class="sec-t">'+esc(M.docLabel)+'</div><div class="chips">';
+ html+=n.docs.length?n.docs.map(d=>`<span class="chip doc" data-doc="${esc(d.doc)}">${esc(d.title)} · ${esc(d.cat)} · ${d.n}片段</span>`).join(''):`<span class="empty">${esc(M.docEmpty)}</span>`;
+ html+='</div>';
+ const dc=D.chunks.filter(c=>c.dev.includes(n.id)&&c.cat==='故障');
+ if(dc.length){html+='<div class="sec-t">故障与排查记录</div>';html+=dc.slice(0,4).map(c=>`<div style="padding:2px 0">· ${esc(c.sec)} <span class="pid">${esc(c.id)}</span></div>`).join('');}
+ html+='<div class="sec-t">CPU × 显卡 推荐搭配</div><div class="chips">';
+ const pp=D.pairs.filter(p=>n.id==='CPU-01'||n.id==='GPU-01'||n.id==='PSU-01'||n.id==='VRAM-01').slice(0,3);
+ html+=pp.map(p=>`<span class="chip pair" data-pair>${esc(p.cpu)} × ${esc(p.gpu)} · ${p.fps}fps · ${p.watt}W</span>`).join('')+
+        `<span class="chip pair" data-pair>查看全部 ${D.pairs.length} 组搭配方案 →</span>`;
+ html+='</div>';
+ $('detail').innerHTML=html;
+ $('detail').querySelectorAll('[data-jump]').forEach(c=>c.onclick=()=>{const j=ix.get(c.dataset.jump);if(j!==undefined)selectNode(j,true);});
+ $('detail').querySelectorAll('[data-doc]').forEach(c=>c.onclick=()=>{const c2=D.chunks.find(x=>x.doc===c.dataset.doc);if(c2){$('cites').innerHTML=`<div class="cite-lab">文档原文预览 · ${esc(c2.doc)}</div><details class="cite" open><summary>${esc(c2.title)} · ${esc(c2.sec)}</summary><pre>${esc(c2.text)}</pre></details>`;}});
+ $('detail').querySelectorAll('[data-pair]').forEach(c=>c.onclick=openPairs);
+ $('sugs').innerHTML=M.sugs.map(q=>`<span class="chip" data-q="${esc(fill(q,n.name))}">${esc(fill(q,n.name))}</span>`).join('');
+ $('sugs').querySelectorAll('[data-q]').forEach(c=>c.onclick=()=>{$('q').value=c.dataset.q;});
+ if(!$('q').value.trim())$('q').value=fill(M.defaultQ,n.name);
+ if(doCenter)center(i);
+}
+
+/* ---------- retrieval ---------- */
+function grams(s){s=(s||'').replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g,'');const o=[];for(let i=0;i<s.length;i++){o.push([s[i],.25]);if(i<s.length-1)o.push([s.slice(i,i+2),1]);}return o;}
+function addGrams(t,s,w){grams(s).forEach(([g,x])=>t[g]=(t[g]||0)+x*w);}
+function expandQ(q){let ex='';for(const[r,w]of M.qSyn){if(new RegExp(r).test(q))ex+=' '+w;}return ex;}
+const DF={},TV=D.chunks.map(c=>{const t={};addGrams(t,c.title+' '+c.sec+' '+c.text,1);addGrams(t,c.kw||'',M.kwWeight);Object.keys(t).forEach(g=>DF[g]=(DF[g]||0)+1);return t;});
+const IDF={},NC=D.chunks.length;for(const g in DF)IDF[g]=Math.log(1+(NC-DF[g]+.5)/(DF[g]+.5));
+const VECS=TV.map(t=>{const v={};let n=0;for(const g in t){v[g]=(1+Math.log(t[g]))*(IDF[g]||0);n+=v[g]*v[g];}return{v,n:Math.sqrt(n)||1};});
+function search(q,dev){
+ const qt={};addGrams(qt,q,1);addGrams(qt,expandQ(q),M.qSynWeight);const qv={};let qn=0;
+ for(const g in qt){const w=(1+Math.log(qt[g]))*(IDF[g]||Math.log(1+NC));qv[g]=w;qn+=w*w;}qn=Math.sqrt(qn)||1;
+ const out=D.chunks.map((c,i)=>{const{v,n}=VECS[i];let dot=0;for(const g in qv)if(v[g])dot+=qv[g]*v[g];const base=dot/(qn*n);const hit=!!dev&&c.dev.includes(dev);return{i,base,score:hit?base*1.5:base,hit};});
+ out.sort((a,b)=>b.score-a.score);return out.slice(0,4);
+}
+function validHits(hits){const top=Math.max(...hits.map(h=>h.base));if(top<M.threshold)return[];const th=Math.max(M.threshold,top*M.relCut);return hits.filter(h=>h.base>=th);}
+function clean(t){return t.split('\n').map(s=>s.trim()).filter(s=>s&&!s.startsWith('##')).map(s=>s.replace(/^[-*]\s*/,'')).filter(Boolean);}
+function intentOf(q){for(const[r,c]of M.intentRules){if(new RegExp(r).test(q))return c;}return '';}
+function compose(q,hits,n){
+ const valid=validHits(hits);
+ if(!valid.length)return `${M.noCover}\n\n已在全库 ${D.chunks.length} 条片段中检索「${q}」，未找到相关性达标的依据。按项目约束，只能引用给定资料、查不到就明确说明，不自行编造型号、参数或跑分。`;
+ const intent=intentOf(q);
+ const order=intent?[intent,...CATS.filter(c=>c!==intent)]:CATS;
+ const parts=[],seen=new Set();let used=0;
+ order.forEach(cat=>{
+  if(seen.has(cat)||used>=3)return;seen.add(cat);
+  const hs=valid.filter(h=>D.chunks[h.i].cat===cat);if(!hs.length)return;
+  const c=D.chunks[hs[0].i];const lines=clean(c.text).slice(0,4);
+  parts.push(`【${cat}】${c.title} · ${c.sec}\n${lines.join('；')}。`);used++;
+ });
+ const ctx=n?`已装配 ${n.name}（${n.id}，${n.group} 第 ${n.seq} 项）的设备上下文与 ${n.nb.length} 个装机连接。\n\n`:'';
+ return ctx+parts.join('\n\n')+`\n\n以上结论均来自检索命中的 ${valid.length} 条片段，引用见下方卡片；未命中的内容不作推断。${M.answerTail}`;
+}
+function pipeline(q,hits,n,answer){
+ const valid=validHits(hits);
+ const p1=n?`<code>${esc(n.id)}</code> · ${esc(n.name)} · ${esc(n.group)} · 属性 ${Object.keys(n.attrs).length} 项 · 装机连接 ${n.nb.length} 个：<code>${esc(n.nb.slice(0,8).join(', '))}${n.nb.length>8?' …':''}</code>`:'未选中配置，仅做通用语料检索。';
+ const vset=new Set(valid.map(h=>h.i));
+ const p2=`<div>扫描 <code>${D.chunks.length}</code> 条 chunk：标题/正文全权重，同义词 <code>kw</code> ×${M.kwWeight}；查询侧按规则做同义扩展 ×${M.qSynWeight}。按余弦相关度排序，命中 <code>device_ids</code> 的片段 ×1.5 加权，取 topK=4：</div>`+hits.map((h,j)=>{const c=D.chunks[h.i];return `<div class="hitrow"><span class="score">${h.score.toFixed(3)}</span><span>${j+1}. <code>${esc(c.id)}</code> ${esc(c.title)} · ${esc(c.sec)} <span class="tag">${esc(c.cat)}</span>${h.hit?'<span class="tag dev">设备命中 ×1.5</span>':''}${!vset.has(h.i)?'<span class="tag">未达阈值</span>':''}</span></div>`;}).join('');
+ const p3=`系统提示（只允许引用给定资料）+ 设备上下文 + ${valid.length} 条命中片段，共约 <code>${valid.reduce((s,h)=>s+D.chunks[h.i].text.length,0)}</code> 字；片段 id：<code>${valid.map(h=>D.chunks[h.i].id).join(', ')||'无'}</code>。`;
+ const p4=`抽取式拼装（演示替代）：按「${CATS.join(' → ')}」组织命中片段正文；意图识别为「${esc(intentOf(q)||'综合')}」。输出 ${answer.length} 字。`;
+ const p5=`citation ${valid.length} 条（可展开原文）；highlight ${new Set([n?n.id:'',...valid.flatMap(h=>D.chunks[h.i].dev)].filter(Boolean)).size} 个配置项，图上高亮 3 秒。`;
+ const items=[['① 设备上下文装配',p1],['② 检索召回（词项索引 + metadata 加权）',p2],['③ Prompt 组装',p3],['④ 答案生成',p4],['⑤ 引用与高亮',p5]];
+ $('pipe').innerHTML='<div class="pipe">'+items.map(([t,d],i)=>`<details${i<2?' open':''}><summary>${t}</summary><div class="pd">${d}</div></details>`).join('')+'</div>';
+}
+function highlight(hits,n){
+ const ids=new Set([n?n.id:'',...validHits(hits).flatMap(h=>D.chunks[h.i].dev)].filter(Boolean));
+ nodeEls.forEach((g,i)=>{const id=D.nodes[i].id;g.classList.toggle('hl',ids.has(id));g.classList.toggle('dim',!ids.has(id));});
+ setTimeout(()=>nodeEls.forEach(g=>g.classList.remove('hl','dim')),3000);
+}
+function renderCites(hits){
+ const valid=validHits(hits);
+ $('cites').innerHTML=valid.length?'<div class="cite-lab">引用来源 · 点击展开真实 chunk 原文</div>'+valid.map(h=>{const c=D.chunks[h.i];return `<details class="cite"><summary><code>${esc(c.id)}</code> ${esc(c.title)} · ${esc(c.sec)} · ${esc(c.cat)} · ${h.score.toFixed(3)}</summary><pre>${esc(c.text)}</pre></details>`;}).join(''):'';
+}
+
+/* ---------- history ---------- */
+const HK='v0-pc-bom-demo-history';
+function loadHist(){try{const v=JSON.parse(localStorage.getItem(HK));if(Array.isArray(v))return v;}catch(e){}return null;}
+function sampleHist(){const ns=D.nodes.filter(n=>n.docs.length>0).slice(0,5);return ns.map((n,i)=>({t:'示例',dev:n.id,q:`${n.name}${M.histQs[i%M.histQs.length]}`,hits:4}));}
+let HIST=loadHist()||sampleHist();
+function saveHist(){try{localStorage.setItem(HK,JSON.stringify(HIST.slice(0,40)));}catch(e){}}
+function renderHist(){
+ $('hist').innerHTML='<table class="h"><tr><th>时间</th><th>配置项</th><th>问题</th><th>命中</th></tr>'+HIST.slice(0,14).map((r,i)=>`<tr><td style="white-space:nowrap;color:var(--muted)">${esc(r.t)}</td><td class="pid">${esc(r.dev||'—')}</td><td class="q-link" data-h="${i}">${esc(r.q)}</td><td>${r.hits}</td></tr>`).join('')+'</table>';
+ $('hist').querySelectorAll('[data-h]').forEach(c=>c.onclick=()=>{const r=HIST[+c.dataset.h];$('q').value=r.q;const j=ix.get(r.dev);if(j!==undefined)selectNode(j,true);run(r.q);});
+}
+
+/* ---------- ask ---------- */
+function run(q){
+ if(busy)return;q=(q||$('q').value).trim();if(!q)return;
+ busy=true;$('send').disabled=true;
+ const n=sel!==null?D.nodes[sel]:null;
+ const hits=search(q,n?n.id:null);
+ const answer=compose(q,hits,n);
+ pipeline(q,hits,n,answer);highlight(hits,n);
+ $('cites').innerHTML='';
+ $('answer').parentNode.querySelectorAll('.latency').forEach(x=>x.remove());
+ const A=$('answer');A.textContent='';let i=0;
+ clearInterval(timer);timer=setInterval(()=>{
+  i+=3;A.textContent=answer.slice(0,i);
+  if(i>=answer.length){clearInterval(timer);renderCites(hits);const d=document.createElement('div');d.className='latency';d.textContent=`首字 ~1.2s · 检索 ${D.chunks.length} 条 chunk · 引用 ${validHits(hits).length} 条 · 示例指标`;A.after(d);busy=false;$('send').disabled=false;}
+ },14);
+ const now=new Date();HIST.unshift({t:`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`,dev:n?n.id:'—',q,hits:validHits(hits).length});saveHist();renderHist();
+}
+$('send').onclick=()=>run();
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')run();});
+$('go').onclick=locate;
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter')locate();});
+$('demo').onclick=()=>{
+ if(busy)return;const j=ix.get('CPU-01');selectNode(j>=0?j:0,true);$('q').value=M.demoQ;setTimeout(()=>run(),350);
+};
+apply();renderHist();selectNode(ix.get('CPU-01')>=0?ix.get('CPU-01'):0,false);
+</script>
+</body>
+</html>

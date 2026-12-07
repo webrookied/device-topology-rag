@@ -1,0 +1,3147 @@
+{
+  "nodes": [
+    {
+      "id": "BUS-110-01",
+      "type": "BusbarSection",
+      "name": "110kV I段母线",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "ratedVoltage": "【模拟】126kV",
+        "model": "【模拟】GN-110"
+      }
+    },
+    {
+      "id": "BUS-110-02",
+      "type": "BusbarSection",
+      "name": "110kV II段母线",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "ratedVoltage": "【模拟】126kV",
+        "model": "【模拟】GN-110"
+      }
+    },
+    {
+      "id": "BUS-35-01",
+      "type": "BusbarSection",
+      "name": "35kV I段母线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedVoltage": "【模拟】110kV",
+        "model": "【模拟】GN-35"
+      }
+    },
+    {
+      "id": "BUS-35-02",
+      "type": "BusbarSection",
+      "name": "35kV II段母线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedVoltage": "【模拟】110kV",
+        "model": "【模拟】GN-35"
+      }
+    },
+    {
+      "id": "BUS-10-01",
+      "type": "BusbarSection",
+      "name": "10kV I段母线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedVoltage": "【模拟】110kV",
+        "model": "【模拟】GN-10"
+      }
+    },
+    {
+      "id": "BUS-10-02",
+      "type": "BusbarSection",
+      "name": "10kV II段母线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedVoltage": "【模拟】110kV",
+        "model": "【模拟】GN-10"
+      }
+    },
+    {
+      "id": "T-110-01",
+      "type": "PowerTransformer",
+      "name": "1号主变压器",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "capacity": "【模拟】50MVA",
+        "ratio": "【模拟】110/35/10kV"
+      }
+    },
+    {
+      "id": "T-110-02",
+      "type": "PowerTransformer",
+      "name": "2号主变压器",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "capacity": "【模拟】50MVA",
+        "ratio": "【模拟】110/35/10kV"
+      }
+    },
+    {
+      "id": "T-110-03",
+      "type": "PowerTransformer",
+      "name": "3号主变压器",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "capacity": "【模拟】50MVA",
+        "ratio": "【模拟】110/35/10kV"
+      }
+    },
+    {
+      "id": "BC-110-01",
+      "type": "Breaker",
+      "name": "110kV母联断路器",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-110"
+      }
+    },
+    {
+      "id": "BC-35-01",
+      "type": "Breaker",
+      "name": "35kV母联断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "BC-10-01",
+      "type": "Breaker",
+      "name": "10kV母联断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "CB-110-001",
+      "type": "Breaker",
+      "name": "110kV第1间隔断路器",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-110"
+      }
+    },
+    {
+      "id": "DS-110-001",
+      "type": "Disconnector",
+      "name": "110kV第1间隔隔离开关",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "model": "【模拟】GW4-110"
+      }
+    },
+    {
+      "id": "LINE-110-001",
+      "type": "ACLineSegment",
+      "name": "110kV第1号出线",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "length": "【模拟】4.0km"
+      }
+    },
+    {
+      "id": "CB-110-002",
+      "type": "Breaker",
+      "name": "110kV第2间隔断路器",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-110"
+      }
+    },
+    {
+      "id": "DS-110-002",
+      "type": "Disconnector",
+      "name": "110kV第2间隔隔离开关",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "model": "【模拟】GW4-110"
+      }
+    },
+    {
+      "id": "LINE-110-002",
+      "type": "ACLineSegment",
+      "name": "110kV第2号出线",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "length": "【模拟】5.0km"
+      }
+    },
+    {
+      "id": "CB-110-003",
+      "type": "Breaker",
+      "name": "110kV第3间隔断路器",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-110"
+      }
+    },
+    {
+      "id": "DS-110-003",
+      "type": "Disconnector",
+      "name": "110kV第3间隔隔离开关",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "model": "【模拟】GW4-110"
+      }
+    },
+    {
+      "id": "LINE-110-003",
+      "type": "ACLineSegment",
+      "name": "110kV第3号出线",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "length": "【模拟】6.0km"
+      }
+    },
+    {
+      "id": "CB-110-004",
+      "type": "Breaker",
+      "name": "110kV第4间隔断路器",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-110"
+      }
+    },
+    {
+      "id": "DS-110-004",
+      "type": "Disconnector",
+      "name": "110kV第4间隔隔离开关",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "model": "【模拟】GW4-110"
+      }
+    },
+    {
+      "id": "LINE-110-004",
+      "type": "ACLineSegment",
+      "name": "110kV第4号出线",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "length": "【模拟】7.0km"
+      }
+    },
+    {
+      "id": "CB-110-005",
+      "type": "Breaker",
+      "name": "110kV第5间隔断路器",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-110"
+      }
+    },
+    {
+      "id": "DS-110-005",
+      "type": "Disconnector",
+      "name": "110kV第5间隔隔离开关",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "model": "【模拟】GW4-110"
+      }
+    },
+    {
+      "id": "LINE-110-005",
+      "type": "ACLineSegment",
+      "name": "110kV第5号出线",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "length": "【模拟】8.0km"
+      }
+    },
+    {
+      "id": "CB-110-006",
+      "type": "Breaker",
+      "name": "110kV第6间隔断路器",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-110"
+      }
+    },
+    {
+      "id": "DS-110-006",
+      "type": "Disconnector",
+      "name": "110kV第6间隔隔离开关",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "model": "【模拟】GW4-110"
+      }
+    },
+    {
+      "id": "LINE-110-006",
+      "type": "ACLineSegment",
+      "name": "110kV第6号出线",
+      "voltageLevel": "110kV",
+      "attrs": {
+        "length": "【模拟】9.0km"
+      }
+    },
+    {
+      "id": "CB-35-001",
+      "type": "Breaker",
+      "name": "35kV第1间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-001",
+      "type": "Disconnector",
+      "name": "35kV第1间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-001",
+      "type": "ACLineSegment",
+      "name": "35kV第1号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】4.0km"
+      }
+    },
+    {
+      "id": "CB-35-002",
+      "type": "Breaker",
+      "name": "35kV第2间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-002",
+      "type": "Disconnector",
+      "name": "35kV第2间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-002",
+      "type": "ACLineSegment",
+      "name": "35kV第2号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】5.0km"
+      }
+    },
+    {
+      "id": "CB-35-003",
+      "type": "Breaker",
+      "name": "35kV第3间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-003",
+      "type": "Disconnector",
+      "name": "35kV第3间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-003",
+      "type": "ACLineSegment",
+      "name": "35kV第3号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】6.0km"
+      }
+    },
+    {
+      "id": "CB-35-004",
+      "type": "Breaker",
+      "name": "35kV第4间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-004",
+      "type": "Disconnector",
+      "name": "35kV第4间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-004",
+      "type": "ACLineSegment",
+      "name": "35kV第4号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】7.0km"
+      }
+    },
+    {
+      "id": "CB-35-005",
+      "type": "Breaker",
+      "name": "35kV第5间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-005",
+      "type": "Disconnector",
+      "name": "35kV第5间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-005",
+      "type": "ACLineSegment",
+      "name": "35kV第5号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】8.0km"
+      }
+    },
+    {
+      "id": "CB-35-006",
+      "type": "Breaker",
+      "name": "35kV第6间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-006",
+      "type": "Disconnector",
+      "name": "35kV第6间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-006",
+      "type": "ACLineSegment",
+      "name": "35kV第6号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】9.0km"
+      }
+    },
+    {
+      "id": "CB-35-007",
+      "type": "Breaker",
+      "name": "35kV第7间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-007",
+      "type": "Disconnector",
+      "name": "35kV第7间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-007",
+      "type": "ACLineSegment",
+      "name": "35kV第7号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】10.0km"
+      }
+    },
+    {
+      "id": "CB-35-008",
+      "type": "Breaker",
+      "name": "35kV第8间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-008",
+      "type": "Disconnector",
+      "name": "35kV第8间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-008",
+      "type": "ACLineSegment",
+      "name": "35kV第8号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】11.0km"
+      }
+    },
+    {
+      "id": "CB-35-009",
+      "type": "Breaker",
+      "name": "35kV第9间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-009",
+      "type": "Disconnector",
+      "name": "35kV第9间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-009",
+      "type": "ACLineSegment",
+      "name": "35kV第9号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】3.0km"
+      }
+    },
+    {
+      "id": "CB-35-010",
+      "type": "Breaker",
+      "name": "35kV第10间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-010",
+      "type": "Disconnector",
+      "name": "35kV第10间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-010",
+      "type": "ACLineSegment",
+      "name": "35kV第10号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】4.0km"
+      }
+    },
+    {
+      "id": "CB-35-011",
+      "type": "Breaker",
+      "name": "35kV第11间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-011",
+      "type": "Disconnector",
+      "name": "35kV第11间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-011",
+      "type": "ACLineSegment",
+      "name": "35kV第11号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】5.0km"
+      }
+    },
+    {
+      "id": "CB-35-012",
+      "type": "Breaker",
+      "name": "35kV第12间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-012",
+      "type": "Disconnector",
+      "name": "35kV第12间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-012",
+      "type": "ACLineSegment",
+      "name": "35kV第12号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】6.0km"
+      }
+    },
+    {
+      "id": "CB-35-013",
+      "type": "Breaker",
+      "name": "35kV第13间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-013",
+      "type": "Disconnector",
+      "name": "35kV第13间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-013",
+      "type": "ACLineSegment",
+      "name": "35kV第13号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】7.0km"
+      }
+    },
+    {
+      "id": "CB-35-014",
+      "type": "Breaker",
+      "name": "35kV第14间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-014",
+      "type": "Disconnector",
+      "name": "35kV第14间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-014",
+      "type": "ACLineSegment",
+      "name": "35kV第14号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】8.0km"
+      }
+    },
+    {
+      "id": "CB-35-015",
+      "type": "Breaker",
+      "name": "35kV第15间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-015",
+      "type": "Disconnector",
+      "name": "35kV第15间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-015",
+      "type": "ACLineSegment",
+      "name": "35kV第15号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】9.0km"
+      }
+    },
+    {
+      "id": "CB-35-016",
+      "type": "Breaker",
+      "name": "35kV第16间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-016",
+      "type": "Disconnector",
+      "name": "35kV第16间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-016",
+      "type": "ACLineSegment",
+      "name": "35kV第16号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】10.0km"
+      }
+    },
+    {
+      "id": "CB-35-017",
+      "type": "Breaker",
+      "name": "35kV第17间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-017",
+      "type": "Disconnector",
+      "name": "35kV第17间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-017",
+      "type": "ACLineSegment",
+      "name": "35kV第17号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】11.0km"
+      }
+    },
+    {
+      "id": "CB-35-018",
+      "type": "Breaker",
+      "name": "35kV第18间隔断路器",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-35"
+      }
+    },
+    {
+      "id": "DS-35-018",
+      "type": "Disconnector",
+      "name": "35kV第18间隔隔离开关",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "model": "【模拟】GW4-35"
+      }
+    },
+    {
+      "id": "LINE-35-018",
+      "type": "ACLineSegment",
+      "name": "35kV第18号出线",
+      "voltageLevel": "35kV",
+      "attrs": {
+        "length": "【模拟】3.0km"
+      }
+    },
+    {
+      "id": "CB-10-001",
+      "type": "Breaker",
+      "name": "10kV第1间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-001",
+      "type": "Disconnector",
+      "name": "10kV第1间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-001",
+      "type": "ACLineSegment",
+      "name": "10kV第1号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】4.0km"
+      }
+    },
+    {
+      "id": "LP-10-001",
+      "type": "LoadPoint",
+      "name": "10kV第1号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】2MW"
+      }
+    },
+    {
+      "id": "CB-10-002",
+      "type": "Breaker",
+      "name": "10kV第2间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-002",
+      "type": "Disconnector",
+      "name": "10kV第2间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-002",
+      "type": "ACLineSegment",
+      "name": "10kV第2号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】5.0km"
+      }
+    },
+    {
+      "id": "LP-10-002",
+      "type": "LoadPoint",
+      "name": "10kV第2号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】3MW"
+      }
+    },
+    {
+      "id": "CB-10-003",
+      "type": "Breaker",
+      "name": "10kV第3间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-003",
+      "type": "Disconnector",
+      "name": "10kV第3间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-003",
+      "type": "ACLineSegment",
+      "name": "10kV第3号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】6.0km"
+      }
+    },
+    {
+      "id": "LP-10-003",
+      "type": "LoadPoint",
+      "name": "10kV第3号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】4MW"
+      }
+    },
+    {
+      "id": "CB-10-004",
+      "type": "Breaker",
+      "name": "10kV第4间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-004",
+      "type": "Disconnector",
+      "name": "10kV第4间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-004",
+      "type": "ACLineSegment",
+      "name": "10kV第4号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】7.0km"
+      }
+    },
+    {
+      "id": "LP-10-004",
+      "type": "LoadPoint",
+      "name": "10kV第4号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】1MW"
+      }
+    },
+    {
+      "id": "CB-10-005",
+      "type": "Breaker",
+      "name": "10kV第5间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-005",
+      "type": "Disconnector",
+      "name": "10kV第5间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-005",
+      "type": "ACLineSegment",
+      "name": "10kV第5号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】8.0km"
+      }
+    },
+    {
+      "id": "LP-10-005",
+      "type": "LoadPoint",
+      "name": "10kV第5号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】2MW"
+      }
+    },
+    {
+      "id": "CB-10-006",
+      "type": "Breaker",
+      "name": "10kV第6间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-006",
+      "type": "Disconnector",
+      "name": "10kV第6间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-006",
+      "type": "ACLineSegment",
+      "name": "10kV第6号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】9.0km"
+      }
+    },
+    {
+      "id": "LP-10-006",
+      "type": "LoadPoint",
+      "name": "10kV第6号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】3MW"
+      }
+    },
+    {
+      "id": "CB-10-007",
+      "type": "Breaker",
+      "name": "10kV第7间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-007",
+      "type": "Disconnector",
+      "name": "10kV第7间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-007",
+      "type": "ACLineSegment",
+      "name": "10kV第7号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】10.0km"
+      }
+    },
+    {
+      "id": "LP-10-007",
+      "type": "LoadPoint",
+      "name": "10kV第7号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】4MW"
+      }
+    },
+    {
+      "id": "CB-10-008",
+      "type": "Breaker",
+      "name": "10kV第8间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-008",
+      "type": "Disconnector",
+      "name": "10kV第8间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-008",
+      "type": "ACLineSegment",
+      "name": "10kV第8号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】11.0km"
+      }
+    },
+    {
+      "id": "LP-10-008",
+      "type": "LoadPoint",
+      "name": "10kV第8号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】1MW"
+      }
+    },
+    {
+      "id": "CB-10-009",
+      "type": "Breaker",
+      "name": "10kV第9间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-009",
+      "type": "Disconnector",
+      "name": "10kV第9间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-009",
+      "type": "ACLineSegment",
+      "name": "10kV第9号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】3.0km"
+      }
+    },
+    {
+      "id": "LP-10-009",
+      "type": "LoadPoint",
+      "name": "10kV第9号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】2MW"
+      }
+    },
+    {
+      "id": "CB-10-010",
+      "type": "Breaker",
+      "name": "10kV第10间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-010",
+      "type": "Disconnector",
+      "name": "10kV第10间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-010",
+      "type": "ACLineSegment",
+      "name": "10kV第10号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】4.0km"
+      }
+    },
+    {
+      "id": "LP-10-010",
+      "type": "LoadPoint",
+      "name": "10kV第10号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】3MW"
+      }
+    },
+    {
+      "id": "CB-10-011",
+      "type": "Breaker",
+      "name": "10kV第11间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-011",
+      "type": "Disconnector",
+      "name": "10kV第11间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-011",
+      "type": "ACLineSegment",
+      "name": "10kV第11号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】5.0km"
+      }
+    },
+    {
+      "id": "CB-10-012",
+      "type": "Breaker",
+      "name": "10kV第12间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-012",
+      "type": "Disconnector",
+      "name": "10kV第12间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-012",
+      "type": "ACLineSegment",
+      "name": "10kV第12号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】6.0km"
+      }
+    },
+    {
+      "id": "CB-10-013",
+      "type": "Breaker",
+      "name": "10kV第13间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-013",
+      "type": "Disconnector",
+      "name": "10kV第13间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-013",
+      "type": "ACLineSegment",
+      "name": "10kV第13号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】7.0km"
+      }
+    },
+    {
+      "id": "CB-10-014",
+      "type": "Breaker",
+      "name": "10kV第14间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-014",
+      "type": "Disconnector",
+      "name": "10kV第14间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-014",
+      "type": "ACLineSegment",
+      "name": "10kV第14号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】8.0km"
+      }
+    },
+    {
+      "id": "CB-10-015",
+      "type": "Breaker",
+      "name": "10kV第15间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-015",
+      "type": "Disconnector",
+      "name": "10kV第15间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-015",
+      "type": "ACLineSegment",
+      "name": "10kV第15号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】9.0km"
+      }
+    },
+    {
+      "id": "CB-10-016",
+      "type": "Breaker",
+      "name": "10kV第16间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-016",
+      "type": "Disconnector",
+      "name": "10kV第16间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-016",
+      "type": "ACLineSegment",
+      "name": "10kV第16号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】10.0km"
+      }
+    },
+    {
+      "id": "CB-10-017",
+      "type": "Breaker",
+      "name": "10kV第17间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-017",
+      "type": "Disconnector",
+      "name": "10kV第17间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-017",
+      "type": "ACLineSegment",
+      "name": "10kV第17号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】11.0km"
+      }
+    },
+    {
+      "id": "CB-10-018",
+      "type": "Breaker",
+      "name": "10kV第18间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-018",
+      "type": "Disconnector",
+      "name": "10kV第18间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-018",
+      "type": "ACLineSegment",
+      "name": "10kV第18号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】3.0km"
+      }
+    },
+    {
+      "id": "CB-10-019",
+      "type": "Breaker",
+      "name": "10kV第19间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-019",
+      "type": "Disconnector",
+      "name": "10kV第19间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-019",
+      "type": "ACLineSegment",
+      "name": "10kV第19号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】4.0km"
+      }
+    },
+    {
+      "id": "CB-10-020",
+      "type": "Breaker",
+      "name": "10kV第20间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-020",
+      "type": "Disconnector",
+      "name": "10kV第20间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-020",
+      "type": "ACLineSegment",
+      "name": "10kV第20号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】5.0km"
+      }
+    },
+    {
+      "id": "LP-10-011",
+      "type": "LoadPoint",
+      "name": "10kV第20号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】1MW"
+      }
+    },
+    {
+      "id": "CB-10-021",
+      "type": "Breaker",
+      "name": "10kV第21间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-021",
+      "type": "Disconnector",
+      "name": "10kV第21间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-021",
+      "type": "ACLineSegment",
+      "name": "10kV第21号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】6.0km"
+      }
+    },
+    {
+      "id": "LP-10-012",
+      "type": "LoadPoint",
+      "name": "10kV第21号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】2MW"
+      }
+    },
+    {
+      "id": "CB-10-022",
+      "type": "Breaker",
+      "name": "10kV第22间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-022",
+      "type": "Disconnector",
+      "name": "10kV第22间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-022",
+      "type": "ACLineSegment",
+      "name": "10kV第22号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】7.0km"
+      }
+    },
+    {
+      "id": "LP-10-013",
+      "type": "LoadPoint",
+      "name": "10kV第22号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】3MW"
+      }
+    },
+    {
+      "id": "CB-10-023",
+      "type": "Breaker",
+      "name": "10kV第23间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-023",
+      "type": "Disconnector",
+      "name": "10kV第23间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-023",
+      "type": "ACLineSegment",
+      "name": "10kV第23号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】8.0km"
+      }
+    },
+    {
+      "id": "LP-10-014",
+      "type": "LoadPoint",
+      "name": "10kV第23号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】4MW"
+      }
+    },
+    {
+      "id": "CB-10-024",
+      "type": "Breaker",
+      "name": "10kV第24间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-024",
+      "type": "Disconnector",
+      "name": "10kV第24间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-024",
+      "type": "ACLineSegment",
+      "name": "10kV第24号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】9.0km"
+      }
+    },
+    {
+      "id": "LP-10-015",
+      "type": "LoadPoint",
+      "name": "10kV第24号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】1MW"
+      }
+    },
+    {
+      "id": "CB-10-025",
+      "type": "Breaker",
+      "name": "10kV第25间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-025",
+      "type": "Disconnector",
+      "name": "10kV第25间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-025",
+      "type": "ACLineSegment",
+      "name": "10kV第25号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】10.0km"
+      }
+    },
+    {
+      "id": "LP-10-016",
+      "type": "LoadPoint",
+      "name": "10kV第25号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】2MW"
+      }
+    },
+    {
+      "id": "CB-10-026",
+      "type": "Breaker",
+      "name": "10kV第26间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-026",
+      "type": "Disconnector",
+      "name": "10kV第26间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-026",
+      "type": "ACLineSegment",
+      "name": "10kV第26号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】11.0km"
+      }
+    },
+    {
+      "id": "LP-10-017",
+      "type": "LoadPoint",
+      "name": "10kV第26号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】3MW"
+      }
+    },
+    {
+      "id": "CB-10-027",
+      "type": "Breaker",
+      "name": "10kV第27间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-027",
+      "type": "Disconnector",
+      "name": "10kV第27间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-027",
+      "type": "ACLineSegment",
+      "name": "10kV第27号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】3.0km"
+      }
+    },
+    {
+      "id": "LP-10-018",
+      "type": "LoadPoint",
+      "name": "10kV第27号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】4MW"
+      }
+    },
+    {
+      "id": "CB-10-028",
+      "type": "Breaker",
+      "name": "10kV第28间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-028",
+      "type": "Disconnector",
+      "name": "10kV第28间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-028",
+      "type": "ACLineSegment",
+      "name": "10kV第28号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】4.0km"
+      }
+    },
+    {
+      "id": "LP-10-019",
+      "type": "LoadPoint",
+      "name": "10kV第28号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】1MW"
+      }
+    },
+    {
+      "id": "CB-10-029",
+      "type": "Breaker",
+      "name": "10kV第29间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-029",
+      "type": "Disconnector",
+      "name": "10kV第29间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-029",
+      "type": "ACLineSegment",
+      "name": "10kV第29号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】5.0km"
+      }
+    },
+    {
+      "id": "LP-10-020",
+      "type": "LoadPoint",
+      "name": "10kV第29号负荷",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "capacity": "【模拟】2MW"
+      }
+    },
+    {
+      "id": "CB-10-030",
+      "type": "Breaker",
+      "name": "10kV第30间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-030",
+      "type": "Disconnector",
+      "name": "10kV第30间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-030",
+      "type": "ACLineSegment",
+      "name": "10kV第30号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】6.0km"
+      }
+    },
+    {
+      "id": "CB-10-031",
+      "type": "Breaker",
+      "name": "10kV第31间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-031",
+      "type": "Disconnector",
+      "name": "10kV第31间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-031",
+      "type": "ACLineSegment",
+      "name": "10kV第31号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】7.0km"
+      }
+    },
+    {
+      "id": "CB-10-032",
+      "type": "Breaker",
+      "name": "10kV第32间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-032",
+      "type": "Disconnector",
+      "name": "10kV第32间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-032",
+      "type": "ACLineSegment",
+      "name": "10kV第32号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】8.0km"
+      }
+    },
+    {
+      "id": "CB-10-033",
+      "type": "Breaker",
+      "name": "10kV第33间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-033",
+      "type": "Disconnector",
+      "name": "10kV第33间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-033",
+      "type": "ACLineSegment",
+      "name": "10kV第33号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】9.0km"
+      }
+    },
+    {
+      "id": "CB-10-034",
+      "type": "Breaker",
+      "name": "10kV第34间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-034",
+      "type": "Disconnector",
+      "name": "10kV第34间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-034",
+      "type": "ACLineSegment",
+      "name": "10kV第34号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】10.0km"
+      }
+    },
+    {
+      "id": "CB-10-035",
+      "type": "Breaker",
+      "name": "10kV第35间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-035",
+      "type": "Disconnector",
+      "name": "10kV第35间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-035",
+      "type": "ACLineSegment",
+      "name": "10kV第35号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】11.0km"
+      }
+    },
+    {
+      "id": "CB-10-036",
+      "type": "Breaker",
+      "name": "10kV第36间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-036",
+      "type": "Disconnector",
+      "name": "10kV第36间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-036",
+      "type": "ACLineSegment",
+      "name": "10kV第36号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】3.0km"
+      }
+    },
+    {
+      "id": "CB-10-037",
+      "type": "Breaker",
+      "name": "10kV第37间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-037",
+      "type": "Disconnector",
+      "name": "10kV第37间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-037",
+      "type": "ACLineSegment",
+      "name": "10kV第37号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】4.0km"
+      }
+    },
+    {
+      "id": "CB-10-038",
+      "type": "Breaker",
+      "name": "10kV第38间隔断路器",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "ratedCurrent": "【模拟】1250A",
+        "model": "【模拟】LW36-10"
+      }
+    },
+    {
+      "id": "DS-10-038",
+      "type": "Disconnector",
+      "name": "10kV第38间隔隔离开关",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "model": "【模拟】GW4-10"
+      }
+    },
+    {
+      "id": "LINE-10-038",
+      "type": "ACLineSegment",
+      "name": "10kV第38号出线",
+      "voltageLevel": "10kV",
+      "attrs": {
+        "length": "【模拟】5.0km"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "T-110-01",
+      "target": "BUS-110-01",
+      "type": "Connectivity"
+    },
+    {
+      "source": "T-110-01",
+      "target": "BUS-35-01",
+      "type": "Connectivity"
+    },
+    {
+      "source": "T-110-01",
+      "target": "BUS-10-01",
+      "type": "Connectivity"
+    },
+    {
+      "source": "T-110-02",
+      "target": "BUS-110-01",
+      "type": "Connectivity"
+    },
+    {
+      "source": "T-110-02",
+      "target": "BUS-35-01",
+      "type": "Connectivity"
+    },
+    {
+      "source": "T-110-02",
+      "target": "BUS-10-01",
+      "type": "Connectivity"
+    },
+    {
+      "source": "T-110-03",
+      "target": "BUS-110-01",
+      "type": "Connectivity"
+    },
+    {
+      "source": "T-110-03",
+      "target": "BUS-35-01",
+      "type": "Connectivity"
+    },
+    {
+      "source": "T-110-03",
+      "target": "BUS-10-01",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-110-01",
+      "target": "BC-110-01",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BC-110-01",
+      "target": "BUS-110-02",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-01",
+      "target": "BC-35-01",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BC-35-01",
+      "target": "BUS-35-02",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "BC-10-01",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BC-10-01",
+      "target": "BUS-10-02",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-110-01",
+      "target": "CB-110-001",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-110-001",
+      "target": "DS-110-001",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-110-001",
+      "target": "LINE-110-001",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-110-01",
+      "target": "CB-110-002",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-110-002",
+      "target": "DS-110-002",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-110-002",
+      "target": "LINE-110-002",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-110-01",
+      "target": "CB-110-003",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-110-003",
+      "target": "DS-110-003",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-110-003",
+      "target": "LINE-110-003",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-110-02",
+      "target": "CB-110-004",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-110-004",
+      "target": "DS-110-004",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-110-004",
+      "target": "LINE-110-004",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-110-02",
+      "target": "CB-110-005",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-110-005",
+      "target": "DS-110-005",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-110-005",
+      "target": "LINE-110-005",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-110-02",
+      "target": "CB-110-006",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-110-006",
+      "target": "DS-110-006",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-110-006",
+      "target": "LINE-110-006",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-01",
+      "target": "CB-35-001",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-001",
+      "target": "DS-35-001",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-001",
+      "target": "LINE-35-001",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-01",
+      "target": "CB-35-002",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-002",
+      "target": "DS-35-002",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-002",
+      "target": "LINE-35-002",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-01",
+      "target": "CB-35-003",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-003",
+      "target": "DS-35-003",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-003",
+      "target": "LINE-35-003",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-01",
+      "target": "CB-35-004",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-004",
+      "target": "DS-35-004",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-004",
+      "target": "LINE-35-004",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-01",
+      "target": "CB-35-005",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-005",
+      "target": "DS-35-005",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-005",
+      "target": "LINE-35-005",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-01",
+      "target": "CB-35-006",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-006",
+      "target": "DS-35-006",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-006",
+      "target": "LINE-35-006",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-01",
+      "target": "CB-35-007",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-007",
+      "target": "DS-35-007",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-007",
+      "target": "LINE-35-007",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-01",
+      "target": "CB-35-008",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-008",
+      "target": "DS-35-008",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-008",
+      "target": "LINE-35-008",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-01",
+      "target": "CB-35-009",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-009",
+      "target": "DS-35-009",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-009",
+      "target": "LINE-35-009",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-02",
+      "target": "CB-35-010",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-010",
+      "target": "DS-35-010",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-010",
+      "target": "LINE-35-010",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-02",
+      "target": "CB-35-011",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-011",
+      "target": "DS-35-011",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-011",
+      "target": "LINE-35-011",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-02",
+      "target": "CB-35-012",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-012",
+      "target": "DS-35-012",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-012",
+      "target": "LINE-35-012",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-02",
+      "target": "CB-35-013",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-013",
+      "target": "DS-35-013",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-013",
+      "target": "LINE-35-013",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-02",
+      "target": "CB-35-014",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-014",
+      "target": "DS-35-014",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-014",
+      "target": "LINE-35-014",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-02",
+      "target": "CB-35-015",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-015",
+      "target": "DS-35-015",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-015",
+      "target": "LINE-35-015",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-02",
+      "target": "CB-35-016",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-016",
+      "target": "DS-35-016",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-016",
+      "target": "LINE-35-016",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-02",
+      "target": "CB-35-017",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-017",
+      "target": "DS-35-017",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-017",
+      "target": "LINE-35-017",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-35-02",
+      "target": "CB-35-018",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-35-018",
+      "target": "DS-35-018",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-35-018",
+      "target": "LINE-35-018",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-001",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-001",
+      "target": "DS-10-001",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-001",
+      "target": "LINE-10-001",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-001",
+      "target": "LP-10-001",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-002",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-002",
+      "target": "DS-10-002",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-002",
+      "target": "LINE-10-002",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-002",
+      "target": "LP-10-002",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-003",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-003",
+      "target": "DS-10-003",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-003",
+      "target": "LINE-10-003",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-003",
+      "target": "LP-10-003",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-004",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-004",
+      "target": "DS-10-004",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-004",
+      "target": "LINE-10-004",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-004",
+      "target": "LP-10-004",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-005",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-005",
+      "target": "DS-10-005",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-005",
+      "target": "LINE-10-005",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-005",
+      "target": "LP-10-005",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-006",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-006",
+      "target": "DS-10-006",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-006",
+      "target": "LINE-10-006",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-006",
+      "target": "LP-10-006",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-007",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-007",
+      "target": "DS-10-007",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-007",
+      "target": "LINE-10-007",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-007",
+      "target": "LP-10-007",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-008",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-008",
+      "target": "DS-10-008",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-008",
+      "target": "LINE-10-008",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-008",
+      "target": "LP-10-008",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-009",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-009",
+      "target": "DS-10-009",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-009",
+      "target": "LINE-10-009",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-009",
+      "target": "LP-10-009",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-010",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-010",
+      "target": "DS-10-010",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-010",
+      "target": "LINE-10-010",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-010",
+      "target": "LP-10-010",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-011",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-011",
+      "target": "DS-10-011",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-011",
+      "target": "LINE-10-011",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-012",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-012",
+      "target": "DS-10-012",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-012",
+      "target": "LINE-10-012",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-013",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-013",
+      "target": "DS-10-013",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-013",
+      "target": "LINE-10-013",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-014",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-014",
+      "target": "DS-10-014",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-014",
+      "target": "LINE-10-014",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-015",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-015",
+      "target": "DS-10-015",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-015",
+      "target": "LINE-10-015",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-016",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-016",
+      "target": "DS-10-016",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-016",
+      "target": "LINE-10-016",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-017",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-017",
+      "target": "DS-10-017",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-017",
+      "target": "LINE-10-017",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-018",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-018",
+      "target": "DS-10-018",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-018",
+      "target": "LINE-10-018",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-01",
+      "target": "CB-10-019",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-019",
+      "target": "DS-10-019",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-019",
+      "target": "LINE-10-019",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-020",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-020",
+      "target": "DS-10-020",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-020",
+      "target": "LINE-10-020",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-020",
+      "target": "LP-10-011",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-021",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-021",
+      "target": "DS-10-021",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-021",
+      "target": "LINE-10-021",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-021",
+      "target": "LP-10-012",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-022",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-022",
+      "target": "DS-10-022",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-022",
+      "target": "LINE-10-022",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-022",
+      "target": "LP-10-013",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-023",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-023",
+      "target": "DS-10-023",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-023",
+      "target": "LINE-10-023",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-023",
+      "target": "LP-10-014",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-024",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-024",
+      "target": "DS-10-024",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-024",
+      "target": "LINE-10-024",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-024",
+      "target": "LP-10-015",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-025",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-025",
+      "target": "DS-10-025",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-025",
+      "target": "LINE-10-025",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-025",
+      "target": "LP-10-016",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-026",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-026",
+      "target": "DS-10-026",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-026",
+      "target": "LINE-10-026",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-026",
+      "target": "LP-10-017",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-027",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-027",
+      "target": "DS-10-027",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-027",
+      "target": "LINE-10-027",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-027",
+      "target": "LP-10-018",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-028",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-028",
+      "target": "DS-10-028",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-028",
+      "target": "LINE-10-028",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-028",
+      "target": "LP-10-019",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-029",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-029",
+      "target": "DS-10-029",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-029",
+      "target": "LINE-10-029",
+      "type": "Connectivity"
+    },
+    {
+      "source": "LINE-10-029",
+      "target": "LP-10-020",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-030",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-030",
+      "target": "DS-10-030",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-030",
+      "target": "LINE-10-030",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-031",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-031",
+      "target": "DS-10-031",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-031",
+      "target": "LINE-10-031",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-032",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-032",
+      "target": "DS-10-032",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-032",
+      "target": "LINE-10-032",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-033",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-033",
+      "target": "DS-10-033",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-033",
+      "target": "LINE-10-033",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-034",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-034",
+      "target": "DS-10-034",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-034",
+      "target": "LINE-10-034",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-035",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-035",
+      "target": "DS-10-035",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-035",
+      "target": "LINE-10-035",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-036",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-036",
+      "target": "DS-10-036",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-036",
+      "target": "LINE-10-036",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-037",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-037",
+      "target": "DS-10-037",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-037",
+      "target": "LINE-10-037",
+      "type": "Connectivity"
+    },
+    {
+      "source": "BUS-10-02",
+      "target": "CB-10-038",
+      "type": "Connectivity"
+    },
+    {
+      "source": "CB-10-038",
+      "target": "DS-10-038",
+      "type": "Connectivity"
+    },
+    {
+      "source": "DS-10-038",
+      "target": "LINE-10-038",
+      "type": "Connectivity"
+    }
+  ]
+}

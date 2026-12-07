@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>后续采购 · 一键搜索台</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 20px 60px; background: #f7f8fa; color: #1f2329;
+         font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+  .sub { color: #5f6368; font-size: 13px; margin-bottom: 18px; }
+  .notice { background: #fff7e6; border: 1px solid #f5c775; border-radius: 10px;
+            padding: 12px 16px; font-size: 13px; margin-bottom: 22px; }
+  .notice b { color: #854f0b; }
+  .batch { margin-top: 26px; }
+  .batch h2 { font-size: 16px; font-weight: 600; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  .badge { font-size: 12px; font-weight: 400; color: #fff; background: #185fa5;
+           padding: 2px 9px; border-radius: 20px; }
+  .batch .desc { font-size: 12px; color: #6b7280; margin: 0 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .card { background: #fff; border: 1px solid #e5e6eb; border-radius: 12px; padding: 14px 16px; }
+  .card .name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .card .spec { font-size: 12px; color: #4b5563; min-height: 34px; }
+  .card .price { font-size: 13px; color: #a32d2d; font-weight: 600; margin: 6px 0 10px; }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btns a { font-size: 12px; text-decoration: none; padding: 5px 11px; border-radius: 6px;
+            border: 1px solid #d0d7de; color: #185fa5; background: #fff; }
+  .btns a:hover { background: #eaf2fb; border-color: #185fa5; }
+  .tip { font-size: 11px; color: #854f0b; margin-top: 9px; border-top: 1px dashed #eee; padding-top: 8px; }
+  .warnbox { margin-top: 30px; background: #fff; border: 1px solid #e5e6eb; border-radius: 12px; padding: 16px 20px; }
+  .warnbox h3 { font-size: 14px; margin: 0 0 10px; }
+  .warnbox li { font-size: 12px; color: #4b5563; margin-bottom: 5px; }
+  .total { margin-top: 22px; font-size: 13px; color: #4b5563; background: #eef4fb;
+           border-radius: 10px; padding: 12px 16px; }
+  footer { margin-top: 26px; font-size: 11px; color: #9aa0a6; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>后续采购 · 一键搜索台</h1>
+  <div class="sub">按四批下单整理。点击按钮会在新标签打开对应平台的搜索结果（需要你自己的浏览器已登录）。我无法登录你的淘宝账号、加购或下单，选品和付款请自行完成。</div>
+  <div class="notice">
+    <b>⚠️ 现在只下第 1 单（约 ¥13~28）</b>：先花十几块验证「麦克风能录音 + ASR 能识别」，确认 OK 再买喇叭。<br>
+    另外板子当前还在充电宝上跑 30 分钟长测，<b>先别拆</b>，零件到货、看完长测数据再动手。
+  </div>
+
+  <div class="batch">
+    <h2>第 1 单 <span class="badge">现在就下 · ¥13~28</span></h2>
+    <p class="desc">目标：在现板上跑通「按键 → 录音 → 云端 ASR 识别出文字」</p>
+    <div class="grid">
+      <div class="card">
+        <div class="name">① INMP441 I2S 麦克风模块</div>
+        <div class="spec">6 针：VDD / GND / SCK / WS / SD / L-R，数字 I2S 输出</div>
+        <div class="price">¥8~18 × 1</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="INMP441 I2S 麦克风模块" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="INMP441 麦克风模块" target="_blank">京东</a>
+          <a data-p="ali" data-kw="INMP441 麦克风模块" target="_blank">1688</a>
+        </div>
+        <div class="tip">别买 MAX9814（模拟输出）或 SPH0645（老款）</div>
+      </div>
+      <div class="card">
+        <div class="name">② TTP223 触摸模块 / 轻触按键</div>
+        <div class="spec">按住说话唤醒；TTP223 工作电压 2.5~5.5V，可接 3V3</div>
+        <div class="price">¥2~5 × 1~2</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="TTP223 电容触摸模块" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="TTP223 触摸模块" target="_blank">京东</a>
+          <a data-p="ali" data-kw="TTP223 触摸模块" target="_blank">1688</a>
+        </div>
+        <div class="tip">也可用 6×6mm 轻触按键 + 内部上拉，更省电</div>
+      </div>
+      <div class="card">
+        <div class="name">③ 母对母杜邦线</div>
+        <div class="spec">20cm，10 根一包；面包板 ↔ 模块用</div>
+        <div class="price">¥3~5 × 1 包</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="母对母杜邦线 20cm" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="母对母杜邦线 20cm" target="_blank">京东</a>
+          <a data-p="ali" data-kw="母对母杜邦线" target="_blank">1688</a>
+        </div>
+        <div class="tip">务必「母对母」，别买成公对公</div>
+      </div>
+      <div class="card">
+        <div class="name">④ 830 孔面包板（可选）</div>
+        <div class="spec">现 400 孔小板插不下麦克风+功放时再买</div>
+        <div class="price">¥8~15 × 1</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="830孔 面包板" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="830孔 面包板" target="_blank">京东</a>
+          <a data-p="ali" data-kw="830孔 面包板" target="_blank">1688</a>
+        </div>
+        <div class="tip">可先不买，第 1 单能省则省</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="batch">
+    <h2>第 2 单 <span class="badge">录音 OK 后再下 · ¥18~45</span></h2>
+    <p class="desc">目标：能出声（对话回答 + 早上闹铃播报），RTC 保证掉电不丢时间</p>
+    <div class="grid">
+      <div class="card">
+        <div class="name">⑤ MAX98357A I2S 功放</div>
+        <div class="spec">D 类 3W 单声道，带 SD 静音脚版本更好</div>
+        <div class="price">¥6~15 × 1</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="MAX98357A I2S 功放模块" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="MAX98357A 功放模块" target="_blank">京东</a>
+          <a data-p="ali" data-kw="MAX98357A 功放模块" target="_blank">1688</a>
+        </div>
+        <div class="tip">别买 PCM5102（只是 DAC，还要另配功放）</div>
+      </div>
+      <div class="card">
+        <div class="name">⑥ 3W 4Ω 小喇叭</div>
+        <div class="spec">带腔体、带 PH2.0 / JST 插头</div>
+        <div class="price">¥6~15 × 1</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="3W 4欧 喇叭 带腔体" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="3W 4欧姆 小喇叭" target="_blank">京东</a>
+          <a data-p="ali" data-kw="3W 4欧 腔体喇叭" target="_blank">1688</a>
+        </div>
+        <div class="tip">8Ω 音量小；裸喇叭没腔体声音发闷</div>
+      </div>
+      <div class="card">
+        <div class="name">⑦ 电解电容 1000µF</div>
+        <div class="spec">10V / 16V 耐压，并在功放 VIN-GND，抗电流冲击</div>
+        <div class="price">¥1~3 × 2</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="1000uF 10V 电解电容" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="1000uF 10V 电解电容" target="_blank">京东</a>
+          <a data-p="ali" data-kw="1000uF 电解电容" target="_blank">1688</a>
+        </div>
+        <div class="tip">注意正负极，别接反</div>
+      </div>
+      <div class="card">
+        <div class="name">⑧ DS3231 RTC 模块</div>
+        <div class="spec">I2C，带 CR2032 电池座；与 OLED 共用 GPIO8/9，地址 0x68</div>
+        <div class="price">¥5~12 × 1</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="DS3231 RTC模块 带电池" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="DS3231 RTC模块" target="_blank">京东</a>
+          <a data-p="ali" data-kw="DS3231 模块" target="_blank">1688</a>
+        </div>
+        <div class="tip">别买 DS1307（误差大、掉电丢时间）</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="batch">
+    <h2>第 3 单 <span class="badge">换低功耗板 · ¥110~170</span></h2>
+    <p class="desc">目标：深度睡眠 ~15µA + 18650，续航 3~8 周。原 N16R8 留作开发调试机</p>
+    <div class="grid">
+      <div class="card">
+        <div class="name">⑨ FireBeetle 2 ESP32-S3</div>
+        <div class="spec">DFRobot，板载 18650 电池座 + 充电芯片，低功耗设计</div>
+        <div class="price">¥80~110 × 1</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="FireBeetle 2 ESP32-S3" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="FireBeetle 2 ESP32-S3 DFRobot" target="_blank">京东</a>
+          <a data-p="ali" data-kw="FireBeetle 2 ESP32-S3" target="_blank">1688</a>
+        </div>
+        <div class="tip">认准 DFRobot 原版；与第 4 单彩屏板二选一</div>
+      </div>
+      <div class="card">
+        <div class="name">⑩ 18650 锂电池 3500mAh</div>
+        <div class="spec">带保护板，松下 / 三星 / 亿纬等正规电芯</div>
+        <div class="price">¥25~40 × 1</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="18650 3500mAh 带保护板" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="18650 锂电池 3500mAh 保护板" target="_blank">京东</a>
+          <a data-p="ali" data-kw="18650 3500mAh 保护板" target="_blank">1688</a>
+        </div>
+        <div class="tip">别信 5000mAh 以上虚标；注意正极凸头与极性</div>
+      </div>
+      <div class="card">
+        <div class="name">⑪ PH2.0 电池座 / 线</div>
+        <div class="spec">板载有座可省；买前确认接口极性</div>
+        <div class="price">¥3~8 × 1</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="PH2.0 18650 电池座" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="PH2.0 电池座" target="_blank">京东</a>
+          <a data-p="ali" data-kw="PH2.0 电池座" target="_blank">1688</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="name">⑫ 拨动开关 / TP4056（可选）</div>
+        <div class="spec">总电源开关；新板充电不合用才加 TP4056</div>
+        <div class="price">¥1~10</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="小拨动开关 电源" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="拨动开关 小" target="_blank">京东</a>
+          <a data-p="ali" data-kw="TP4056 充电模块 带保护" target="_blank">1688</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="batch">
+    <h2>第 4 单 <span class="badge">最后装盒 · ¥25~140</span></h2>
+    <p class="desc">目标：按剖面图装进盒子。盒子一封起来串口和接线都够不着，务必最后做</p>
+    <div class="grid">
+      <div class="card">
+        <div class="name">⑬ 外壳 100×70×40mm</div>
+        <div class="spec">3D 打印定制（推荐）或现成 ABS 塑料盒</div>
+        <div class="price">¥10~100</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="ABS 塑料盒 100x70x40" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="ABS 塑料盒子 100x70x40" target="_blank">京东</a>
+          <a data-p="taobao" data-kw="3D打印 外壳 定制 服务" target="_blank">找 3D 打印</a>
+        </div>
+        <div class="tip">绝对不要用金属盒，会屏蔽板载 WiFi 天线</div>
+      </div>
+      <div class="card">
+        <div class="name">⑭ 喇叭防尘网罩</div>
+        <div class="spec">φ30~40mm，盖住出音孔</div>
+        <div class="price">¥3~8</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="喇叭 防尘网罩 40mm" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="喇叭网罩 40mm" target="_blank">京东</a>
+          <a data-p="ali" data-kw="喇叭 防尘网罩" target="_blank">1688</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="name">⑮ 隔音泡棉 5~10mm</div>
+        <div class="spec">隔在麦克风与喇叭之间，防啸叫（必需品）</div>
+        <div class="price">¥5~10</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="隔音棉 5mm 自粘" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="自粘 隔音棉 5mm" target="_blank">京东</a>
+          <a data-p="ali" data-kw="隔音棉 泡棉" target="_blank">1688</a>
+        </div>
+        <div class="tip">盒内啸叫是最容易翻车的点，别省这块</div>
+      </div>
+      <div class="card">
+        <div class="name">⑯ M3 铜柱 + 螺丝套装</div>
+        <div class="spec">6~10mm，固定主板，别用热熔胶糊死</div>
+        <div class="price">¥5~10</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="M3 铜柱 套装 螺丝" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="M3 铜柱套装" target="_blank">京东</a>
+          <a data-p="ali" data-kw="M3 铜柱" target="_blank">1688</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="name">⑰ USB-C 面板延长 / 泡棉胶</div>
+        <div class="spec">不开盖充电；固定电池和喇叭</div>
+        <div class="price">¥8~15</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="USB-C 面板延长线" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="USB-C 面板延长线" target="_blank">京东</a>
+          <a data-p="taobao" data-kw="泡棉双面胶 强力" target="_blank">淘宝</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="name">⑱ 可选：1.28" 彩色触摸屏</div>
+        <div class="spec">微雪 ESP32-S3-Touch-LCD-1.28，换掉 OLED 要重写 UI</div>
+        <div class="price">¥90~140</div>
+        <div class="btns">
+          <a data-p="taobao" data-kw="微雪 ESP32-S3-Touch-LCD-1.28" target="_blank">淘宝</a>
+          <a data-p="jd" data-kw="ESP32-S3-Touch-LCD-1.28" target="_blank">京东</a>
+        </div>
+        <div class="tip">它本身也是另一块主板，与第 3 单选一即可</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="total">
+    <b>预算合计</b>：第 1 单 ¥13~28 ｜ 1+2 单 ¥31~73 ｜ 1+2+3 单 ¥141~243 ｜ <b>完整四单 ¥166~313</b>（现成 ABS 盒更低，3D 打印更高）。
+    云端 ASR + LLM + TTS 按量计费，TTS 有免费额度，每天几十次对话约几毛钱/月。
+  </div>
+
+  <div class="warnbox">
+    <h3>下单前再核对一遍</h3>
+    <ul>
+      <li>麦克风认准 <b>INMP441 数字 I2S 6 针</b>；功放认准 <b>MAX98357A</b>（自带放大）</li>
+      <li>喇叭 <b>4Ω 3W 带腔体</b>；电容耐压 ≥6.3V 且注意正负极</li>
+      <li>RTC 要 <b>DS3231 带电池座</b>；18650 <b>必须带保护板</b></li>
+      <li>外壳只能塑料 / PLA 3D 打印；DHT11 探头要靠近通风孔或引出盒外</li>
+      <li>每单之间独立验收：录音 RMS → ASR 文字 → LLM/TTS 回答 → 喇叭出声 → 换板续航 → 装盒</li>
+    </ul>
+  </div>
+
+  <footer>由 WorkBuddy 生成 · 价格区间为参考，实际以商品页为准 · 付款与下单需你本人完成</footer>
+</div>
+
+<script>
+  var bases = {
+    taobao: 'https://s.taobao.com/search?q=',
+    jd: 'https://search.jd.com/Search?keyword=',
+    ali: 'https://s.1688.com/selloffer/offer_search.htm?keywords='
+  };
+  document.querySelectorAll('a[data-p]').forEach(function (a) {
+    a.href = bases[a.getAttribute('data-p')] + encodeURIComponent(a.getAttribute('data-kw'));
+  });
+</script>
+</body>
+</html>

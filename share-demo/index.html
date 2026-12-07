@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电脑配置清单 × 最优选搭配 · RAG 演示</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e4e7ec;--text:#1f2329;--muted:#6b7280;--blue:#2563eb;--teal:#0d9488;--amber:#b45309;--amber-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:24px 20px 56px}
+h1{font-size:22px;font-weight:600;margin:0 0 5px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.badge{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:4px 10px;font-size:12px;color:var(--muted)}
+.badge b{color:var(--text);font-weight:600}
+.notice{background:var(--amber-bg);border:1px solid #fcd34d;color:var(--amber);border-radius:8px;padding:9px 13px;font-size:12.5px;margin-bottom:14px;line-height:1.7}
+.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}
+.toolbar input[type=text]{border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:12.5px;width:200px;outline:none;font-family:inherit}
+.toolbar input[type=text]:focus{border-color:var(--blue)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 11px;font-size:12px;cursor:pointer;color:var(--text);font-family:inherit}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{color:#fff;opacity:.9}
+.btn.hot{background:#fff1f6;border-color:#f9c2dc;color:#be185d}
+.btn.hot:hover{border-color:#db2777;color:#be185d}
+.chk{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.sep{width:1px;height:20px;background:var(--line)}
+.main{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.card-hd{padding:9px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card-hd h2{font-size:13px;font-weight:600;margin:0}
+.card-hd span{font-size:11.5px;color:var(--muted)}
+.card-hd.focal{background:#eef4ff;border-bottom-color:#d7e3ff}
+.card-hd.focal h2{color:#1d4ed8;font-size:14px}
+#topo{width:100%;height:640px;display:block;background:#fcfdff;cursor:grab;touch-action:none}
+#topo.dragging{cursor:grabbing}
+#topo .band{fill:#f9fbff;stroke:#e6ecf5;stroke-width:1}
+#topo .band.alt{fill:#f6f8fc}
+#topo .band.clickable{cursor:pointer}
+#topo .band.clickable:hover{stroke:#93b4f7;stroke-width:2}
+#topo .band-rule{stroke:#e2e8f0;stroke-width:1}
+#topo .band-hd{font-size:18px;font-weight:600;fill:#1e3a8a;text-anchor:middle}
+#topo .band-sub{font-size:11.5px;fill:#7c8ba1;text-anchor:middle}
+#topo .chain{stroke:#a9c4f5;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#topo .edge{stroke:#c9d5e4;stroke-width:1.2px;fill:none;opacity:.42}
+#topo .edge.on{stroke:#2563eb;stroke-width:2.6px;opacity:1}
+#topo .edge.off{opacity:.07}
+#topo .cardbg{fill:#fff;stroke:#cbd5e1;stroke-width:1.2}
+#topo .accent{stroke:none}
+#topo .tn{cursor:move}
+#topo .tn:hover .cardbg{stroke:#64748b}
+#topo .tn.sel .cardbg{stroke:#2563eb;stroke-width:2.8}
+#topo .tn.hl .cardbg{stroke:#0d9488;stroke-width:2.8}
+#topo .tn.found .cardbg{stroke:#db2777;stroke-width:3}
+#topo .tn.dim{opacity:.28}
+#topo .c1{font-size:16px;font-weight:600;fill:#1f2937}
+#topo .cid{font:11px ui-monospace,Consolas,monospace;fill:#94a3b8;text-anchor:end}
+#topo .c2{font-size:13.5px;fill:#475569}
+#topo .c3{font-size:12px;fill:#7b8798}
+.legend{padding:8px 13px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.right{display:flex;flex-direction:column;gap:14px}
+.detail{padding:12px 14px;max-height:310px;overflow:auto;font-size:12.5px}
+.detail h3{font-size:14px;margin:0 0 3px;font-weight:600}
+.pid{font:11px ui-monospace,Consolas,monospace;color:var(--muted)}
+table.kv{width:100%;border-collapse:collapse;margin:9px 0}
+table.kv td{padding:3px 6px;border-bottom:1px solid #f0f2f5;font-size:12px}
+table.kv td:first-child{color:var(--muted);width:88px}
+.sec-t{font-size:11px;color:var(--muted);margin:11px 0 5px;text-transform:uppercase;letter-spacing:.4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--line);background:#fafbfc;border-radius:6px;padding:3px 7px;font-size:11.5px;cursor:pointer;color:var(--blue)}
+.chip:hover{border-color:var(--blue)}
+.chip.doc{cursor:default;color:var(--text)}
+.chip.pair{background:#fff1f6;border-color:#f9c2dc;color:#be185d}
+.empty{color:var(--muted);font-size:12px;line-height:1.7}
+.qa-body{padding:11px 13px;max-height:520px;overflow:auto}
+.qa-label{font-size:11px;color:var(--blue);font-weight:500;letter-spacing:.3px;margin:0 0 7px}
+.sugs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.qrow{display:flex;gap:8px;margin-bottom:10px;background:#f4f8ff;border:1px solid #d7e3ff;border-radius:10px;padding:9px}
+.qrow input{flex:1;border:1px solid #c8d9f8;border-radius:7px;padding:9px 11px;font-size:13px;outline:none;font-family:inherit;background:#fff}
+.qrow input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.qrow .btn.primary{padding:9px 18px;font-size:13px;font-weight:500;border-radius:7px}
+.pipe{margin:10px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.pipe details{border-bottom:1px solid var(--line)}
+.pipe details:last-child{border-bottom:none}
+.pipe summary{padding:6px 10px;font-size:12px;cursor:pointer;background:#fafbfc;list-style:none}
+.pipe summary::-webkit-details-marker{display:none}
+.pipe summary:before{content:"▸ ";color:var(--muted)}
+.pipe details[open] summary:before{content:"▾ "}
+.pipe .pd{padding:8px 11px;font-size:11.5px;color:#475569;line-height:1.75}
+.pipe .pd code{font:11px ui-monospace,Consolas,monospace;background:#f1f5f9;padding:1px 4px;border-radius:3px}
+.hitrow{display:flex;gap:7px;align-items:baseline;padding:3px 0;border-bottom:1px dashed #eef1f4}
+.hitrow:last-child{border-bottom:none}
+.score{font:11px ui-monospace,Consolas,monospace;color:var(--teal);min-width:38px}
+.tag{font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted)}
+.tag.dev{color:#b45309;border-color:#fcd34d;background:#fffbeb}
+.answer-hd{font-size:11.5px;color:var(--blue);font-weight:500;margin:12px 0 5px;display:flex;align-items:center;gap:6px}
+.answer-hd:before{content:"";width:3px;height:13px;background:var(--blue);border-radius:2px}
+.answer{border:1px solid #d7e3ff;border-left:3px solid var(--blue);border-radius:8px;padding:11px 13px;font-size:13px;white-space:pre-wrap;line-height:1.8;min-height:62px;background:#f8fbff;box-shadow:0 1px 2px rgba(37,99,235,.06)}
+.typing{color:var(--muted);font-size:12px}
+.cites{margin-top:9px}
+.cite-lab{font-size:11px;color:var(--muted);margin-bottom:5px}
+details.cite{border:1px solid var(--line);border-radius:7px;padding:6px 9px;margin-bottom:5px;background:#fafbfc;font-size:11.5px}
+details.cite summary{cursor:pointer;color:var(--blue);list-style:none}
+details.cite summary::-webkit-details-marker{display:none}
+details.cite summary:before{content:"▸ ";color:var(--muted)}
+details.cite[open] summary:before{content:"▾ "}
+details.cite pre{margin:7px 0 1px;white-space:pre-wrap;font:11.5px/1.7 inherit;color:#475569}
+.latency{margin-top:7px;font-size:11px;color:var(--muted)}
+.bottom{margin-top:16px;display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.42);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal[hidden]{display:none}
+.modal-box{background:#fff;border:1px solid var(--line);border-radius:14px;width:min(880px,100%);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(15,23,42,.22)}
+.modal-hd{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fafbfc;border-radius:14px 14px 0 0}
+.modal-hd h2{font-size:15px;font-weight:600;margin:0}
+.modal-hd h2 span{font-size:11.5px;color:var(--muted);font-weight:400;margin-left:9px}
+.modal-x{border:none;background:#eef1f5;border-radius:7px;width:28px;height:28px;font-size:17px;line-height:1;cursor:pointer;color:#475569}
+.modal-x:hover{background:#e0e5ec}
+.modal-body{padding:16px 18px 20px;overflow:auto;position:relative}
+.bestline{background:#fff1f6;border:1px solid #f9c2dc;color:#9d174d;border-radius:9px;padding:9px 12px;font-size:12.5px;font-weight:600;margin-bottom:14px;line-height:1.7}
+.bestline.plain{background:#f0f7ff;border-color:#c8d9f8;color:#1d4ed8;font-weight:500}
+.gl-h{font-size:13px;font-weight:600;margin:16px 0 6px;color:#1e3a8a;display:flex;align-items:baseline;gap:8px}
+.gl-h:first-of-type{margin-top:0}
+.gl-h small{font-size:11.5px;font-weight:400;color:var(--muted)}
+table.lst,table.pt,table.h{width:100%;border-collapse:collapse;font-size:12px}
+table.lst th,table.pt th,table.h th{text-align:left;color:var(--muted);font-weight:600;padding:6px;border-bottom:1px solid var(--line);font-size:11px;white-space:nowrap}
+table.lst td,table.pt td,table.h td{padding:6px;border-bottom:1px solid #f0f2f5}
+table.lst tr:last-child td,table.pt tr:last-child td,table.h tr:last-child td{border-bottom:none}
+table.pt tr.best{background:#fff7fb}
+table.pt tr.best td{font-weight:600;color:#9d174d}
+table.pt td{font-size:11.5px}
+.loc{border:1px solid #c8d9f8;background:#f4f8ff;color:var(--blue);border-radius:5px;padding:2px 8px;font-size:11px;cursor:pointer}
+.loc:hover{border-color:var(--blue)}
+.pnote{margin:14px 0 0;padding:10px 12px;background:#f8fafc;border-left:3px solid #94a3b8;border-radius:6px;font-size:12px;color:#475569;line-height:1.8}
+.hist{padding:10px 13px;max-height:290px;overflow:auto}
+table.h{font-size:11.5px}
+table.h .q-link{color:var(--blue);cursor:pointer}
+.info{padding:0;font-size:12.5px;line-height:1.85}
+.info h3{font-size:13px;margin:14px 0 6px;font-weight:600}
+.info h3:first-child{margin-top:0}
+.info table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+.info td,.info th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+.info th{color:var(--muted);font-weight:600}
+footer{margin-top:18px;color:var(--muted);font-size:11.5px;line-height:1.8}
+@media(max-width:1080px){.main,.bottom{grid-template-columns:1fr}#topo{height:520px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="h1">电脑配置清单 × 最优选搭配 · RAG 演示</h1>
+<p class="sub" id="sub"></p>
+<div class="badges" id="badges"></div>
+<div class="notice" id="notice"></div>
+
+<div class="toolbar">
+  <button class="btn hot" id="openPairs">★ 搭配最优选</button>
+  <button class="btn" id="openList">配置清单</button>
+  <span class="sep"></span>
+  <input type="text" id="search"><button class="btn" id="go">定位</button>
+  <span class="sep"></span>
+  <span id="voltf"></span>
+  <span class="sep"></span>
+  <button class="btn" id="zin">＋</button><button class="btn" id="zout">－</button><button class="btn" id="zreset">复位视图</button>
+  <button class="btn" id="zlayout">恢复布局</button>
+  <span class="sep"></span>
+  <button class="btn openinfo" id="infoBtn">数据说明与检索链路</button>
+  <button class="btn primary" id="demo">▶ 自动演示 RAG 链路</button>
+</div>
+
+<div class="main">
+  <div class="card">
+    <div class="card-hd"><h2 id="graphTitle">配置清单链路图</h2><span id="graphhint"></span></div>
+    <svg id="topo" viewBox="0 0 1160 760" role="img">
+      <g id="viewport"><g id="bands"></g><g id="edges"></g><g id="nodes"></g></g>
+    </svg>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="right">
+    <div class="card">
+      <div class="card-hd"><h2>配置详情</h2><span id="dmeta">点击任意配置卡片</span></div>
+      <div class="detail" id="detail"><div class="empty">选中配置卡片后显示：完整性能参数、装机连接、关联语料文档、故障记录与 CPU × 显卡推荐搭配。</div></div>
+    </div>
+    <div class="card">
+      <div class="card-hd focal"><h2>RAG 问答链路</h2><span>① 上下文 → ② 检索 → ③ Prompt → ④ 答案 → ⑤ 引用/高亮</span></div>
+      <div class="qa-body">
+        <div class="qa-label" id="qaLabel"></div>
+        <div class="sugs" id="sugs"></div>
+        <div class="qrow"><input id="q"><button class="btn primary" id="send">发送</button></div>
+        <div id="pipe"></div>
+        <div class="answer-hd" id="answerLabel"></div>
+        <div class="answer" id="answer"><span class="typing">等待提问。试试「CPU 和显卡怎么搭配最优选？」「650W 电源够不够？」——答案只会引用检索命中的真实片段。</span></div>
+        <div class="cites" id="cites"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="card">
+    <div class="card-hd"><h2 id="histLabel"></h2><span id="histHint"></span><button class="btn openinfo">数据说明与检索链路</button></div>
+    <div class="hist" id="hist"></div>
+  </div>
+</div>
+
+<footer id="footer"></footer>
+</div>
+
+<div class="modal" id="listModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="listTitle">
+    <div class="modal-hd"><h2 id="listTitle"></h2><button class="modal-x" data-close aria-label="关闭">×</button></div>
+    <div class="modal-body" id="listBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="pairModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="pairTitle">
+    <div class="modal-hd"><h2 id="pairTitle"></h2><button class="modal-x" data-close aria-label="关闭">×</button></div>
+    <div class="modal-body" id="pairBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-hd"><h2 id="modalTitle"></h2><button class="modal-x" data-close aria-label="关闭">×</button></div>
+    <div class="modal-body info" id="info"></div>
+  </div>
+</div>
+
+<script id="payload" type="application/json">{"meta":{"title":"电脑配置清单 × 最优选搭配 · RAG 演示","sub":"配置清单链路图 × CPU/显卡搭配最优选 × 本地离线 RAG 问答 · 精简演示数据","graphTitle":"配置清单链路图","graphAria":"19 项电脑配置清单链路图，按 6 个装机分组排列","groups":["平台核心","图形算力","内存与接口","存储子系统","供电与散热","输出与外设"],"groupDesc":{"平台核心":"CPU / 主板 / 芯片组 / 供电","图形算力":"显卡 / 显存 / PCIe 通道","内存与接口":"DDR5 双通道 / USB4 / 网卡","存储子系统":"NVMe / SATA 控制器 / 硬盘","供电与散热":"电源 / CPU 散热（搭配约束项）","输出与外设":"显示器 / USB 控制器"},"colX":[96,288,480,672,864,1056],"listTitle":"配置清单","listSub":"19 项配置 · 按 6 个装机分组 · 点击「定位」跳到图中节点","graphHint":"按装机分组成列 · 点击卡片看配置详情 · 可拖动卡片 · 滚轮缩放","dragHint":"滚轮缩放 · 空白处拖拽平移 · 拖动卡片调整位置 · 缩放","voltLabel":"装机分组","legendNote":"列与列之间是装机装配顺序；细线为硬件连接，选中卡片后相关连线会高亮","types":{"Processor":"处理器","Accelerator":"显卡","Board":"主板","Chipset":"芯片组","PowerStage":"供电模块","Memory":"内存/显存","Bus":"总线","Storage":"存储","Controller":"控制器","Network":"网卡","Power":"电源","Cooling":"散热","Display":"显示器"},"attrs":{"model":"型号","cores":"核心/线程","baseClock":"基准频率","boostClock":"加速频率","tdp":"TDP","cache":"三级缓存","socket":"插槽","cudaCores":"CUDA 核心","vram":"显存","bandwidth":"带宽","tgp":"TGP","interface":"接口","chipset":"芯片组","memSlots":"内存插槽","vrm":"供电","downlink":"下行链路","usb":"USB","phases":"相数","output":"输出","capacity":"容量","speed":"频率","timing":"时序","voltage":"电压","busWidth":"位宽","seqRead":"顺序读","seqWrite":"顺序写","ports":"端口数","wattage":"额定功率","efficiency":"认证","rail":"+12V 输出","fan":"风扇","airflow":"风道","resolution":"分辨率","refresh":"刷新率","rpm":"转速"},"colors":{"平台核心":{"s":"#4f46e5","f":"#eef2ff"},"图形算力":{"s":"#db2777","f":"#fdf2f8"},"内存与接口":{"s":"#0891b2","f":"#ecfeff"},"存储子系统":{"s":"#0d9488","f":"#e6f7f4"},"供电与散热":{"s":"#d97706","f":"#fffbeb"},"输出与外设":{"s":"#65a30d","f":"#f0f9e2"}},"cats":["搭配","规格","基准","故障"],"threshold":0.05,"relCut":0.38,"kwWeight":0.45,"qSynWeight":0.6,"qSyn":[["主频|频率","基准频率 加速频率 频率与功耗 4.2GHz 5.0GHz 6000MT/s"],["功耗|多少瓦|TDP|满载","TDP 120W 额定功率 满载功耗 温度墙 功耗与散热"],["搭配|怎么配|配什么|最优选|推荐|选哪|组合|方案","搭配 最优选 组合 候选 方案 瓶颈 分辨率"],["够不够|电源|650W|余量","电源余量 校核 额定功率 75% 650W 满载功耗 瞬时峰值"],["显存|光追|4K","显存 12GB GDDR6X 光追 分辨率 容量 位宽"],["降频|高温|过热|故障|缺陷|排查","高温 降频 过热 故障 排查 温度 缺陷 处理措施"],["跑分|基准|帧率|成绩|性能","跑分 基准 帧率 性能 成绩 游戏帧率 综合跑分 光追表现"],["容量|参数|型号|规格|带宽|核心数","参数 规格 型号 容量 台账 基本参数 带宽"],["预算|性价比|划算|分档|入门","预算 分档 性价比 入门 主流 旗舰 配置建议"],["瓶颈|平衡|1080p|2K","瓶颈分析 整机平衡性 1080p 2K GPU 受限 升级"],["温度|散热|水冷","温度参考 散热 水冷 风道 温度墙 满载温度"],["硬盘|SSD|加载|顺序读","顺序读 顺序写 加载耗时 顺序性能 容量与接口 NVMe 硬盘"]],"intentRules":[["搭配|怎么配|配什么|最优选|推荐|选哪|组合|方案|性价比|够不够|预算|分档|升级","搭配"],["缺陷|故障|降频|温度高|过热|卡顿|排查|积灰","故障"],["主频|频率|功耗|显存|容量|参数|型号|带宽|多少|规格|核心数|额定","规格"],["基准|跑分|帧率|性能|成绩|瓶颈|平衡|提升|加载","基准"]],"sugs":["{name}的核心参数是多少？","CPU 和显卡怎么搭配最优选？","这套配置 650W 电源够不够？"],"defaultQ":"CPU 和显卡怎么搭配最优选？","demoQ":"CPU 和显卡怎么搭配最优选？2K 游戏会不会瓶颈？","histQs":["的核心参数是多少？","有哪些高温降频问题、怎么处理的？","的基准跑分是多少？","和显卡怎么搭配最优选？","650W 电源够不够用？"],"searchHint":"搜索配置编号或名称，如 GPU-01","qPlaceholder":"例如：CPU 和显卡怎么搭配最优选？650W 电源够不够？","qaLabel":"提出问题 · 检索会真实扫描 42 条片段（含搭配最优选语料）","answerLabel":"回答 · 基于检索片段抽取拼装","neighborLabel":"装机连接（点击可跳转定位）","docLabel":"关联语料文档","docEmpty":"该配置项暂无直接关联语料。精简数据集只覆盖核心硬件与搭配文档，提问时会走通用参考文档或「资料未覆盖」分支。","histLabel":"历史提问","histHint":"点击问题可回看；本次会话记录保存在浏览器本地","modalTitle":"数据说明与检索链路","modalSub":"精简配置数据集 · 点击空白处或按 Esc 关闭","noCover":"资料未覆盖。","answerTail":"（演示页为抽取式拼装，非 LLM 生成；所有结论只来自检索命中的片段。）","pairTitle":"CPU × 显卡 搭配最优选","pairSub":"8 组候选组合 · 同一 AM5 平台 · 全部数值为演示样例","pairCols":["CPU","显卡","适用场景","2K 帧率","瓶颈方向","满载功耗","建议电源","推荐指数","结论"],"pairBest":"★ 综合最优选：R7 7800X3D × RTX 4070（2K 游戏 132fps / 满载 428W / 650W 金牌合规）","pairNote":"选型原则：先按目标分辨率定显卡，再选能喂饱显卡的 CPU。1080p 容易 CPU 受限，2K 及以上基本 GPU 受限；整机满载功耗不应超过电源额定功率的 75%，显卡瞬时峰值另留约 20% 余量。","listBest":"当前配置单：R7 7800X3D × RTX 4070 · 2K 游戏综合最优选 · 650W 金牌电源校核合规","notice":"<b>这是检索链路演示，不是真实模型问答；所有硬件参数、帧率与功耗均为演示样例，非实测数据。<\/b> 图的主体是一台电脑的<b>配置清单链路图<\/b>（19 项配置 / 6 个装机分组），并内置 8 组 <b>CPU × 显卡搭配<\/b>候选方案与「最优选」结论。页面内置 42 条片段（来自 17 份规格台账 / 性能基准 / 故障记录 / 搭配建议），用字符 2-gram TF-IDF 建立索引并按 <code>device_ids<\/code> 做 ×1.5 加权，返回 topK=4；答案由召回片段抽取拼装，引用一律指向真实原文。单文件、无外部依赖、断网可打开。","infoHtml":"<h3>这份数据是什么<\/h3>\n一台电脑的精简<b>配置清单<\/b>：19 项配置、22 条装机连接，按「平台核心 → 图形算力 → 内存与接口 → 存储子系统 → 供电与散热 → 输出与外设」分成 6 列；电源与 CPU 散热作为<b>搭配约束项<\/b>保留，键盘、摄像头、机箱风扇等纯外设已移除。配 17 份文档切成 42 条 chunk，覆盖规格台账、性能基准、故障排查、<b>CPU × 显卡搭配最优选<\/b>四类。<h3>字段说明<\/h3>\n<table><tr><th>字段<\/th><th>含义<\/th><\/tr>\n<tr><td>id / name / type<\/td><td>配置编号、名称、类型<\/td><\/tr>\n<tr><td>volt / group<\/td><td>装机分组（不再使用电压/层级概念）<\/td><\/tr>\n<tr><td>attrs<\/td><td>型号、频率、功耗、显存、带宽、容量等性能参数<\/td><\/tr>\n<tr><td>nb / docs<\/td><td>装机连接、直接关联的语料文档<\/td><\/tr>\n<tr><td>pairs<\/td><td>CPU / 显卡 / 场景 / 帧率 / 瓶颈 / 功耗 / 电源 / 评分 / 结论<\/td><\/tr>\n<tr><td>chunk<\/td><td>id / doc / title / cat / dev / sec / kw / text<\/td><\/tr><\/table>\n<h3>检索链路<\/h3>\n① 设备上下文装配 → ② 字组 TF-IDF 检索（device 命中 ×1.5、关键词扩展 kw、topK=4）→ ③ Prompt 组装 → ④ 抽取式答案 → ⑤ citation 与图上高亮。相关性不达标时明确回答「资料未覆盖」，不编造参数。<h3>刻意保留的边界<\/h3>\n数据刻意做小，便于快速验证交互；核心硬件与搭配文档有直接语料，其余节点走通用参考或资料未覆盖。全部数值带演示性质，不要当作真实硬件实测结果或购买建议。","footer":"全部数据内置于单文件，来自 <code>share-demo/_build.py<\/code> 的精简配置数据集；无外部依赖，可直接转发、断网打开。<br>改数据请编辑 _build.py 的 NODES / EDGES / DOCS / PAIRS，再运行脚本重建；改页面结构请改 _template.html。","badgeExtra":[["搭配方案","8 组 CPU × 显卡"],["检索","字组 TF-IDF + device 加权 ×1.5"],["运行","浏览器内 · 断网可用"]]},"nodes":[{"id":"CPU-01","name":"CPU · Ryzen 7 7800X3D","type":"Processor","volt":"平台核心","group":"平台核心","seq":1,"label":"CPU","sub":"Ryzen 7 7800X3D","spec":"8 核 16 线程 · 4.2GHz","shape":"dual","attrs":{"model":"【模拟】R7 7800X3D","cores":"8 核 16 线程","baseClock":"4.2GHz","boostClock":"5.0GHz","tdp":"120W","cache":"96MB 3D V-Cache","socket":"AM5"},"x":96.0,"y":232.0,"nb":["MBD-01","RAM-01","RAM-02","COOL-01","PCH-01","PCIE-01","GPU-01"],"docs":[{"doc":"spec-CPU-01","title":"Ryzen 7 7800X3D 规格台账","cat":"规格","n":3},{"doc":"bench-CPU-01","title":"CPU 性能基准记录","cat":"基准","n":3},{"doc":"issue-CPU-01","title":"CPU 散热与功耗问题记录","cat":"故障","n":3},{"doc":"match-BAL-01","title":"CPU × 显卡搭配最优选总表","cat":"搭配","n":4},{"doc":"match-CPU-01","title":"CPU 选型与游戏瓶颈判断","cat":"搭配","n":2}]},{"id":"GPU-01","name":"显卡 · RTX 4070","type":"Accelerator","volt":"图形算力","group":"图形算力","seq":1,"label":"显卡","sub":"RTX 4070","spec":"5888 · 12GB GDDR6X","shape":"dual","attrs":{"model":"【模拟】RTX 4070","cudaCores":"5888","vram":"12GB GDDR6X","bandwidth":"504GB/s","tgp":"200W","interface":"PCIe 4.0 x16"},"x":288.0,"y":232.0,"nb":["CPU-01","PCIE-01","VRAM-01","MON-01","PSU-01"],"docs":[{"doc":"spec-GPU-01","title":"RTX 4070 规格台账","cat":"规格","n":3},{"doc":"bench-GPU-01","title":"GPU 性能基准记录","cat":"基准","n":3},{"doc":"issue-GPU-01","title":"显卡高温降频问题记录","cat":"故障","n":3},{"doc":"match-BAL-01","title":"CPU × 显卡搭配最优选总表","cat":"搭配","n":4},{"doc":"match-GPU-01","title":"显卡选型与显存匹配","cat":"搭配","n":2}]},{"id":"MBD-01","name":"主板 · B650","type":"Board","volt":"平台核心","group":"平台核心","seq":2,"label":"主板","sub":"B650","spec":"B650 · AM5","shape":"bar","attrs":{"model":"【模拟】B650","chipset":"B650","socket":"AM5","memSlots":"4 × DDR5","vrm":"12+2 相"},"x":96.0,"y":372.0,"nb":["CPU-01","PCH-01","VRM-01","PSU-01"],"docs":[{"doc":"spec-MBD-01","title":"B650 主板规格台账","cat":"规格","n":2}]},{"id":"PCH-01","name":"芯片组 · B650 PCH","type":"Chipset","volt":"平台核心","group":"平台核心","seq":3,"label":"芯片组","sub":"B650 PCH","spec":"PCIe 4.0 · USB 3.2 Gen2","shape":"dual","attrs":{"model":"【模拟】B650 PCH","downlink":"PCIe 4.0","usb":"USB 3.2 Gen2"},"x":96.0,"y":512.0,"nb":["CPU-01","MBD-01","SSD-01","SATA-01","USB-01","NIC-01","THB-01"],"docs":[]},{"id":"VRM-01","name":"供电模块 · 12+2 相","type":"PowerStage","volt":"平台核心","group":"平台核心","seq":4,"label":"供电模块","sub":"12+2 相","spec":"12+2 · CPU 核心供电","shape":"box","attrs":{"model":"【模拟】12+2 相","phases":"12+2","output":"CPU 核心供电"},"x":96.0,"y":652.0,"nb":["MBD-01","PSU-01"],"docs":[]},{"id":"RAM-01","name":"内存 · DDR5-6000 16GB","type":"Memory","volt":"内存与接口","group":"内存与接口","seq":1,"label":"内存","sub":"DDR5-6000 16GB","spec":"16GB · 6000MT/s","shape":"thin","attrs":{"model":"【模拟】DDR5-6000","capacity":"16GB","speed":"6000MT/s","timing":"CL30","voltage":"1.35V"},"x":480.0,"y":232.0,"nb":["CPU-01"],"docs":[{"doc":"spec-RAM-01","title":"DDR5-6000 内存规格台账","cat":"规格","n":2}]},{"id":"RAM-02","name":"内存 · DDR5-6000 16GB","type":"Memory","volt":"内存与接口","group":"内存与接口","seq":2,"label":"内存","sub":"DDR5-6000 16GB","spec":"16GB · 6000MT/s","shape":"thin","attrs":{"model":"【模拟】DDR5-6000","capacity":"16GB","speed":"6000MT/s","timing":"CL30","voltage":"1.35V"},"x":480.0,"y":372.0,"nb":["CPU-01"],"docs":[{"doc":"spec-RAM-01","title":"DDR5-6000 内存规格台账","cat":"规格","n":2}]},{"id":"VRAM-01","name":"显存 · GDDR6X 12GB","type":"Memory","volt":"图形算力","group":"图形算力","seq":2,"label":"显存","sub":"GDDR6X 12GB","spec":"12GB · 192bit","shape":"thin","attrs":{"model":"【模拟】GDDR6X","capacity":"12GB","busWidth":"192bit","bandwidth":"504GB/s"},"x":288.0,"y":372.0,"nb":["GPU-01"],"docs":[{"doc":"match-GPU-01","title":"显卡选型与显存匹配","cat":"搭配","n":2}]},{"id":"PCIE-01","name":"PCIe 通道 · x16","type":"Bus","volt":"图形算力","group":"图形算力","seq":3,"label":"PCIe 通道","sub":"x16","spec":"31.5GB/s","shape":"bar","attrs":{"model":"【模拟】PCIe 4.0 x16","bandwidth":"31.5GB/s"},"x":288.0,"y":512.0,"nb":["CPU-01","GPU-01"],"docs":[]},{"id":"SSD-01","name":"NVMe SSD · 1TB","type":"Storage","volt":"存储子系统","group":"存储子系统","seq":1,"label":"NVMe SSD","sub":"1TB","spec":"1TB · 7000MB/s","shape":"box","attrs":{"model":"【模拟】NVMe 1TB","capacity":"1TB","seqRead":"7000MB/s","seqWrite":"6000MB/s","interface":"PCIe 4.0 x4"},"x":672.0,"y":232.0,"nb":["PCH-01"],"docs":[{"doc":"spec-SSD-01","title":"NVMe SSD 规格台账","cat":"规格","n":2},{"doc":"bench-SSD-01","title":"存储性能基准记录","cat":"基准","n":2}]},{"id":"SATA-01","name":"SATA 控制器","type":"Controller","volt":"存储子系统","group":"存储子系统","seq":2,"label":"SATA 控制器","sub":"","spec":"4","shape":"box","attrs":{"model":"【模拟】SATA 6Gb/s","ports":"4"},"x":672.0,"y":372.0,"nb":["PCH-01","SSD-02","HDD-01"],"docs":[]},{"id":"NIC-01","name":"网卡 · 2.5GbE","type":"Network","volt":"内存与接口","group":"内存与接口","seq":3,"label":"网卡","sub":"2.5GbE","spec":"2.5Gbps","shape":"diamond","attrs":{"model":"【模拟】2.5GbE","bandwidth":"2.5Gbps"},"x":480.0,"y":512.0,"nb":["PCH-01"],"docs":[]},{"id":"THB-01","name":"USB4 控制器","type":"Controller","volt":"内存与接口","group":"内存与接口","seq":4,"label":"USB4 控制器","sub":"","spec":"40Gbps","shape":"box","attrs":{"model":"【模拟】USB4","bandwidth":"40Gbps"},"x":480.0,"y":652.0,"nb":["PCH-01"],"docs":[]},{"id":"SSD-02","name":"SATA SSD · 512GB","type":"Storage","volt":"存储子系统","group":"存储子系统","seq":3,"label":"SATA SSD","sub":"512GB","spec":"512GB · 560MB/s","shape":"box","attrs":{"model":"【模拟】SATA SSD","capacity":"512GB","seqRead":"560MB/s"},"x":672.0,"y":512.0,"nb":["SATA-01"],"docs":[]},{"id":"HDD-01","name":"机械硬盘 · 2TB","type":"Storage","volt":"存储子系统","group":"存储子系统","seq":4,"label":"机械硬盘","sub":"2TB","spec":"2TB · 5400rpm","shape":"box","attrs":{"model":"【模拟】HDD 2TB","capacity":"2TB","rpm":"5400rpm"},"x":672.0,"y":652.0,"nb":["SATA-01"],"docs":[]},{"id":"PSU-01","name":"电源 · 650W 金牌","type":"Power","volt":"供电与散热","group":"供电与散热","seq":1,"label":"电源","sub":"650W 金牌","spec":"650W · 80Plus Gold","shape":"box","attrs":{"model":"【模拟】650W Gold","wattage":"650W","efficiency":"80Plus Gold","rail":"+12V 54A"},"x":864.0,"y":232.0,"nb":["GPU-01","MBD-01","VRM-01"],"docs":[{"doc":"spec-PSU-01","title":"650W 电源规格台账","cat":"规格","n":2},{"doc":"match-BAL-01","title":"CPU × 显卡搭配最优选总表","cat":"搭配","n":4},{"doc":"match-BUD-01","title":"预算分档与电源余量校核","cat":"搭配","n":2}]},{"id":"COOL-01","name":"CPU 散热器 · 240 水冷","type":"Cooling","volt":"供电与散热","group":"供电与散热","seq":2,"label":"CPU 散热器","sub":"240 水冷","spec":"2 × 120mm","shape":"dot","attrs":{"model":"【模拟】240 AIO","fan":"2 × 120mm"},"x":864.0,"y":372.0,"nb":["CPU-01"],"docs":[]},{"id":"MON-01","name":"显示器 · 2K 165Hz","type":"Display","volt":"输出与外设","group":"输出与外设","seq":1,"label":"显示器","sub":"2K 165Hz","spec":"2560×1440 · 165Hz","shape":"box","attrs":{"model":"【模拟】2K 165Hz","resolution":"2560×1440","refresh":"165Hz"},"x":1056.0,"y":232.0,"nb":["GPU-01"],"docs":[]},{"id":"USB-01","name":"USB 控制器 · 3.2","type":"Controller","volt":"输出与外设","group":"输出与外设","seq":2,"label":"USB 控制器","sub":"3.2","spec":"10Gbps","shape":"box","attrs":{"model":"【模拟】USB 3.2 Gen2","bandwidth":"10Gbps"},"x":1056.0,"y":372.0,"nb":["PCH-01"],"docs":[]}],"edges":[["CPU-01","MBD-01"],["CPU-01","RAM-01"],["CPU-01","RAM-02"],["CPU-01","COOL-01"],["CPU-01","PCH-01"],["CPU-01","PCIE-01"],["CPU-01","GPU-01"],["GPU-01","PCIE-01"],["GPU-01","VRAM-01"],["GPU-01","MON-01"],["GPU-01","PSU-01"],["MBD-01","PCH-01"],["MBD-01","VRM-01"],["MBD-01","PSU-01"],["VRM-01","PSU-01"],["PCH-01","SSD-01"],["PCH-01","SATA-01"],["PCH-01","USB-01"],["PCH-01","NIC-01"],["PCH-01","THB-01"],["SATA-01","SSD-02"],["SATA-01","HDD-01"]],"chunks":[{"id":"c-001","doc":"spec-CPU-01","title":"Ryzen 7 7800X3D 规格台账","cat":"规格","dev":["CPU-01"],"sec":"基本参数","kw":"主频 功耗 频率 TDP 参数 规格 核心数 型号 核心参数 处理器","text":"## 基本参数\n- 设备名称：CPU · Ryzen 7 7800X3D\n- 设备编号：CPU-01\n- 核心/线程：8 核 16 线程\n- 制程：5nm\n- 插槽：AM5"},{"id":"c-002","doc":"spec-CPU-01","title":"Ryzen 7 7800X3D 规格台账","cat":"规格","dev":["CPU-01"],"sec":"频率与功耗","kw":"主频 功耗 频率 TDP 参数 规格 核心数 型号 核心参数 处理器 主频 基准频率 加速频率 TDP 功耗 多少瓦 参数 规格","text":"## 频率与功耗\n- 基准频率：4.2GHz\n- 加速频率：5.0GHz\n- TDP：120W\n- 温度墙：89℃\n该处理器采用大容量三级缓存，游戏场景对内存频率的依赖相对较低。"},{"id":"c-003","doc":"spec-CPU-01","title":"Ryzen 7 7800X3D 规格台账","cat":"规格","dev":["CPU-01"],"sec":"缓存与平台","kw":"主频 功耗 频率 TDP 参数 规格 核心数 型号 核心参数 处理器","text":"## 缓存与平台\n- 三级缓存：96MB 3D V-Cache\n- 内存支持：DDR5-5200 双通道\n- PCIe 版本：5.0\n搭配 B650 主板可启用 PBO 与曲线优化。"},{"id":"c-004","doc":"spec-GPU-01","title":"RTX 4070 规格台账","cat":"规格","dev":["GPU-01"],"sec":"基本参数","kw":"显存 带宽 功耗 参数 规格 型号 CUDA 核心参数 显卡","text":"## 基本参数\n- 设备名称：显卡 · RTX 4070\n- 设备编号：GPU-01\n- CUDA 核心：5888\n- 显存：12GB GDDR6X\n- 显存位宽：192bit"},{"id":"c-005","doc":"spec-GPU-01","title":"RTX 4070 规格台账","cat":"规格","dev":["GPU-01"],"sec":"带宽与功耗","kw":"显存 带宽 功耗 参数 规格 型号 CUDA 核心参数 显卡","text":"## 带宽与功耗\n- 显存带宽：504GB/s\n- TGP：200W\n- 建议电源：650W\n- 接口：PCIe 4.0 x16"},{"id":"c-006","doc":"spec-GPU-01","title":"RTX 4070 规格台账","cat":"规格","dev":["GPU-01"],"sec":"显示输出","kw":"显存 带宽 功耗 参数 规格 型号 CUDA 核心参数 显卡","text":"## 显示输出\n- DP 1.4a ×3 / HDMI 2.1 ×1\n- 支持 DLSS 3 帧生成与光线追踪\n- 最大数字分辨率：4K 240Hz"},{"id":"c-007","doc":"spec-MBD-01","title":"B650 主板规格台账","cat":"规格","dev":["MBD-01"],"sec":"平台参数","kw":"主板 参数 规格 插槽 芯片组 扩展","text":"## 平台参数\n- 设备编号：MBD-01\n- 芯片组：B650\n- 插槽：AM5\n- 内存插槽：4 × DDR5\n- 供电：12+2 相"},{"id":"c-008","doc":"spec-MBD-01","title":"B650 主板规格台账","cat":"规格","dev":["MBD-01"],"sec":"扩展能力","kw":"主板 参数 规格 插槽 芯片组 扩展","text":"## 扩展能力\n- PCIe 4.0 x16 ×1\n- M.2 插槽 ×2\n- SATA 6Gb/s ×4\n- USB 3.2 Gen2 ×6"},{"id":"c-009","doc":"spec-RAM-01","title":"DDR5-6000 内存规格台账","cat":"规格","dev":["RAM-01","RAM-02"],"sec":"容量与频率","kw":"内存 频率 容量 参数 规格 带宽 双通道","text":"## 容量与频率\n- 单条容量：16GB\n- 频率：6000MT/s\n- 时序：CL30\n- 电压：1.35V"},{"id":"c-010","doc":"spec-RAM-01","title":"DDR5-6000 内存规格台账","cat":"规格","dev":["RAM-01","RAM-02"],"sec":"双通道带宽","kw":"内存 频率 容量 参数 规格 带宽 双通道","text":"## 双通道带宽\n两条组成 32GB 双通道，理论带宽 48GB/s；开启 EXPO 后可达标称频率，对核显与游戏 1% low 帧有改善。"},{"id":"c-011","doc":"spec-SSD-01","title":"NVMe SSD 规格台账","cat":"规格","dev":["SSD-01"],"sec":"容量与接口","kw":"固态硬盘 顺序读 顺序写 速度 容量 参数 规格 NVMe 硬盘","text":"## 容量与接口\n- 容量：1TB\n- 接口：PCIe 4.0 x4 / NVMe 1.4\n- 规格：M.2 2280"},{"id":"c-012","doc":"spec-SSD-01","title":"NVMe SSD 规格台账","cat":"规格","dev":["SSD-01"],"sec":"顺序性能","kw":"固态硬盘 顺序读 顺序写 速度 容量 参数 规格 NVMe 硬盘","text":"## 顺序性能\n- 顺序读：7000MB/s\n- 顺序写：6000MB/s\n- 随机读：1000K IOPS"},{"id":"c-013","doc":"spec-PSU-01","title":"650W 电源规格台账","cat":"规格","dev":["PSU-01"],"sec":"额定功率","kw":"电源 功率 额定 参数 规格 瓦数 供电","text":"## 额定功率\n- 额定功率：650W\n- 认证：80Plus 金牌\n- 单路 +12V：54A"},{"id":"c-014","doc":"spec-PSU-01","title":"650W 电源规格台账","cat":"规格","dev":["PSU-01"],"sec":"供电接口","kw":"电源 功率 额定 参数 规格 瓦数 供电","text":"## 供电接口\n- ATX 24pin / EPS 8pin ×2 / PCIe 8pin ×2\n建议整机持续功耗不超过额定功率的 75%，瞬时峰值另留 20% 余量。"},{"id":"c-015","doc":"bench-CPU-01","title":"CPU 性能基准记录","cat":"基准","dev":["CPU-01"],"sec":"综合跑分","kw":"跑分 基准 性能 帧率 成绩 渲染 Cinebench 处理器","text":"## 综合跑分\nCinebench R23 多核 17800 分、单核 1790 分；满载功耗受 120W 功耗墙限制，曲线优化后多核提升约 4%。"},{"id":"c-016","doc":"bench-CPU-01","title":"CPU 性能基准记录","cat":"基准","dev":["CPU-01"],"sec":"游戏帧率","kw":"跑分 基准 性能 帧率 成绩 渲染 Cinebench 处理器","text":"## 游戏帧率\n1080p 高画质《赛博朋克 2077》平均 132fps，1% low 98fps；在同显卡下明显强于上一代 6 核处理器。"},{"id":"c-017","doc":"bench-CPU-01","title":"CPU 性能基准记录","cat":"基准","dev":["CPU-01"],"sec":"渲染耗时","kw":"跑分 基准 性能 帧率 成绩 渲染 Cinebench 处理器","text":"## 渲染耗时\nBlender Classroom 场景耗时 4 分 12 秒，对比上代平台提升约 18%；多核负载主要受散热与功耗墙约束。"},{"id":"c-018","doc":"bench-GPU-01","title":"GPU 性能基准记录","cat":"基准","dev":["GPU-01"],"sec":"3DMark","kw":"跑分 基准 性能 帧率 成绩 光追 3DMark 显卡","text":"## 3DMark\nTime Spy 图形分 17800、综合分 16900；默认风扇曲线下核心频率稳定在 2.6GHz 左右。"},{"id":"c-019","doc":"bench-GPU-01","title":"GPU 性能基准记录","cat":"基准","dev":["GPU-01"],"sec":"游戏帧率","kw":"跑分 基准 性能 帧率 成绩 光追 3DMark 显卡","text":"## 游戏帧率\n2K 高画质平均 98fps；开启 DLSS 3 帧生成后提升至 142fps，但 1% low 帧改善有限。"},{"id":"c-020","doc":"bench-GPU-01","title":"GPU 性能基准记录","cat":"基准","dev":["GPU-01"],"sec":"光追表现","kw":"跑分 基准 性能 帧率 成绩 光追 3DMark 显卡","text":"## 光追表现\n开启光线追踪后平均 61fps，显存占用 9.8GB；12GB 显存在 2K 光追场景下接近上限。"},{"id":"c-021","doc":"bench-SSD-01","title":"存储性能基准记录","cat":"基准","dev":["SSD-01"],"sec":"CrystalDiskMark","kw":"跑分 基准 性能 加载 速度 CrystalDiskMark 硬盘","text":"## CrystalDiskMark\n顺序读 7021MB/s、顺序写 6110MB/s，与标称值基本一致；缓外写入约 1200MB/s。"},{"id":"c-022","doc":"bench-SSD-01","title":"存储性能基准记录","cat":"基准","dev":["SSD-01"],"sec":"加载耗时","kw":"跑分 基准 性能 加载 速度 CrystalDiskMark 硬盘","text":"## 加载耗时\n系统冷启动 11.2 秒；大型游戏地图加载 3.8 秒，相比 SATA SSD 缩短约 60%。"},{"id":"c-023","doc":"bench-SYS-01","title":"整机平衡性评估","cat":"基准","dev":[],"sec":"瓶颈分析","kw":"瓶颈 平衡 整机 性能 功耗 温度 升级建议","text":"## 瓶颈分析\n1080p 分辨率下 CPU 先到瓶颈；2K 及以上分辨率转为 GPU 受限。若以 2K 游戏为主，优先升级显卡的收益高于升级处理器。"},{"id":"c-024","doc":"bench-SYS-01","title":"整机平衡性评估","cat":"基准","dev":[],"sec":"功耗与散热","kw":"瓶颈 平衡 整机 性能 功耗 温度 升级建议","text":"## 功耗与散热\n满载整机功耗 428W，CPU 温度 76℃、GPU 温度 71℃，机箱进风充足时无降频现象。"},{"id":"c-025","doc":"issue-GPU-01","title":"显卡高温降频问题记录","cat":"故障","dev":["GPU-01"],"sec":"现象描述","kw":"高温 降频 过热 卡顿 故障 排查 温度 积灰 缺陷 显卡","text":"## 现象描述\n连续游戏 40 分钟后核心频率下降约 120MHz，帧率波动明显，风扇转速升至 85%。"},{"id":"c-026","doc":"issue-GPU-01","title":"显卡高温降频问题记录","cat":"故障","dev":["GPU-01"],"sec":"原因分析","kw":"高温 降频 过热 卡顿 故障 排查 温度 积灰 缺陷 显卡","text":"## 原因分析\n机箱前进风不足、显卡风扇积灰，GPU 热点温度达到 92℃，触发温度墙后主动降频。"},{"id":"c-027","doc":"issue-GPU-01","title":"显卡高温降频问题记录","cat":"故障","dev":["GPU-01"],"sec":"处理措施","kw":"高温 降频 过热 卡顿 故障 排查 温度 积灰 缺陷 显卡","text":"## 处理措施\n清理散热器灰尘、调整风扇曲线并加装一把前进风风扇；复测热点温度降至 78℃，频率恢复稳定，缺陷闭环。"},{"id":"c-028","doc":"issue-CPU-01","title":"CPU 散热与功耗问题记录","cat":"故障","dev":["CPU-01"],"sec":"现象描述","kw":"高温 降频 过热 故障 排查 温度 散热 缺陷 处理器","text":"## 现象描述\n渲染任务中 CPU 温度触及 89℃ 温度墙，全核频率从 4.6GHz 回落到 4.0GHz，渲染耗时增加。"},{"id":"c-029","doc":"issue-CPU-01","title":"CPU 散热与功耗问题记录","cat":"故障","dev":["CPU-01"],"sec":"原因分析","kw":"高温 降频 过热 故障 排查 温度 散热 缺陷 处理器","text":"## 原因分析\n240 水冷冷排安装为前进风，机箱内热量积聚；同时 PBO 曲线设置过于激进，电压偏高。"},{"id":"c-030","doc":"issue-CPU-01","title":"CPU 散热与功耗问题记录","cat":"故障","dev":["CPU-01"],"sec":"处理措施","kw":"高温 降频 过热 故障 排查 温度 散热 缺陷 处理器","text":"## 处理措施\n冷排改为顶置出风、回退 PBO 至默认曲线；满载温度降至 76℃，全核频率稳定在 4.5GHz。"},{"id":"c-031","doc":"ref-THM-01","title":"硬件温度与功耗参考","cat":"基准","dev":[],"sec":"温度参考","kw":"温度 功耗 电源余量 参考 规程 要求 建议 散热","text":"## 温度参考\nCPU 长期满载建议不超过 85℃；GPU 热点建议不超过 95℃；机箱进出风温差控制在 10℃ 以内。"},{"id":"c-032","doc":"ref-THM-01","title":"硬件温度与功耗参考","cat":"基准","dev":[],"sec":"电源余量","kw":"温度 功耗 电源余量 参考 规程 要求 建议 散热","text":"## 电源余量\n整机满载功耗建议不超过电源额定功率的 75%；显卡瞬时峰值另留约 20% 余量，避免触发过流保护。"},{"id":"c-033","doc":"match-BAL-01","title":"CPU × 显卡搭配最优选总表","cat":"搭配","dev":["CPU-01","GPU-01","PSU-01"],"sec":"综合最优结论","kw":"搭配 组合 方案 配置单 整机 CPU 显卡 最优选 综合最优 结论 推荐配置 最优组合 怎么搭配 搭配最优选 选哪 哪套 性价比 均衡 当前配置单 2K 游戏 132fps 428W 分辨率","text":"## 综合最优结论\n以 2K 高画质游戏为主要场景，R7 7800X3D × RTX 4070 是综合最优选：平均 132fps、1% low 98fps，整机满载 428W。650W 金牌电源的 75% 余量线为 487.5W，428W 低于该线且留有显卡瞬时峰值空间，无需升级电源即可升级到 RTX 4070 Ti SUPER 以下的显卡。同平台下继续加钱升级 CPU 对 2K 帧率收益不足 5%，优先把预算给显卡。"},{"id":"c-034","doc":"match-BAL-01","title":"CPU × 显卡搭配最优选总表","cat":"搭配","dev":["CPU-01","GPU-01","PSU-01"],"sec":"候选组合矩阵 A","kw":"搭配 组合 方案 配置单 整机 CPU 显卡 候选 组合 对比 方案 表格 入门 主流 R5 R7 RTX4060 RTX4070","text":"## 候选组合矩阵 A\n- R5 7500F × RTX 4060：1080p 高画质 · 预算优先；2K 平均 96fps（模拟）；瓶颈方向 均衡（略 GPU 受限）；满载 285W；建议 550W 电源；推荐指数 4.0/5；结论 预算最优选。\n- R5 7500F × RTX 4070：1080p 高帧 / 2K 入门；2K 平均 122fps（模拟）；瓶颈方向 1080p CPU 受限；满载 340W；建议 600W 电源；推荐指数 4.0/5；结论 省钱但不均衡。\n- R7 7700 × RTX 4070：2K 高画质 · 均衡；2K 平均 128fps（模拟）；瓶颈方向 均衡；满载 362W；建议 650W 电源；推荐指数 4.0/5；结论 次优均衡方案。\n- R7 7800X3D × RTX 4070：2K 高帧 · 当前配置单；2K 平均 132fps（模拟）；瓶颈方向 均衡（2K 下 GPU 优先）；满载 428W；建议 650W 电源；推荐指数 5.0/5；结论 ★ 综合最优选：2K 游戏帧率与功耗、预算三者最平衡。"},{"id":"c-035","doc":"match-BAL-01","title":"CPU × 显卡搭配最优选总表","cat":"搭配","dev":["CPU-01","GPU-01","PSU-01"],"sec":"候选组合矩阵 B","kw":"搭配 组合 方案 配置单 整机 CPU 显卡 候选 组合 对比 方案 表格 进阶 旗舰 RTX4080 R9","text":"## 候选组合矩阵 B\n- R7 7800X3D × RTX 4070 Ti SUPER：2K 极致 / 4K 入门；2K 平均 158fps（模拟）；瓶颈方向 均衡；满载 512W；建议 750W 电源；推荐指数 4.5/5；结论 进阶最优选。\n- R7 7800X3D × RTX 4080 SUPER：4K 高画质 / 光追；2K 平均 186fps（模拟）；瓶颈方向 GPU 受限；满载 574W；建议 850W 电源；推荐指数 3.5/5；结论 旗舰方案，溢价明显。\n- R9 7900X × RTX 4070：渲染 / 生产力优先；2K 平均 126fps（模拟）；瓶颈方向 游戏 GPU 受限；满载 486W；建议 750W 电源；推荐指数 3.5/5；结论 生产力最优选，游戏不划算。\n- R9 7900X × RTX 4080 SUPER：4K + 重负载渲染全能；2K 平均 188fps（模拟）；瓶颈方向 均衡；满载 652W；建议 850W 电源；推荐指数 3.0/5；结论 全能但整机成本最高。"},{"id":"c-036","doc":"match-BAL-01","title":"CPU × 显卡搭配最优选总表","cat":"搭配","dev":["CPU-01","GPU-01","PSU-01"],"sec":"搭配选型原则","kw":"搭配 组合 方案 配置单 整机 CPU 显卡 搭配原则 先定显卡 再选 CPU 升级路径 AM5 平台","text":"## 搭配选型原则\n先按目标分辨率定显卡，再选能喂饱显卡的 CPU；1080p 容易 CPU 受限，2K 及以上基本是 GPU 受限。同一块 B650 主板可覆盖从 R5 7500F 到 R9 7900X 的整机升级路径，AM5 平台保留后期只换 CPU 的可能。"},{"id":"c-037","doc":"match-CPU-01","title":"CPU 选型与游戏瓶颈判断","cat":"搭配","dev":["CPU-01"],"sec":"分辨率与瓶颈","kw":"搭配 最优选 CPU 处理器 选型 瓶颈 分辨率 1080p 2K 三级缓存 帧率 升级","text":"## 分辨率与瓶颈\n1080p 分辨率下 CPU 先到瓶颈；2K 及以上分辨率转为 GPU 受限。若以 2K 游戏为主，优先升级显卡的收益高于升级处理器。R7 7800X3D 在 1080p 高帧场景相对 R5 7500F 可拉开约 18% 的 1% low 帧差距。"},{"id":"c-038","doc":"match-CPU-01","title":"CPU 选型与游戏瓶颈判断","cat":"搭配","dev":["CPU-01"],"sec":"三级缓存的价值","kw":"搭配 最优选 CPU 处理器 选型 瓶颈 分辨率 1080p 2K 三级缓存 帧率 升级","text":"## 三级缓存的价值\n96MB 3D V-Cache 让游戏场景对内存频率的依赖降低，DDR5-6000 已足够；把预算从更高频内存转移到显卡更划算。但渲染、编译等多核任务仍以核心数优先，R9 7900X 才是生产力向的 CPU 最优选。"},{"id":"c-039","doc":"match-GPU-01","title":"显卡选型与显存匹配","cat":"搭配","dev":["GPU-01","VRAM-01"],"sec":"分辨率与显存","kw":"搭配 最优选 显卡 显存 选型 分辨率 光追 4K 升级 容量 12GB","text":"## 分辨率与显存\n2K 高画质建议至少 12GB 显存；本配置单 RTX 4070 的 12GB GDDR6X 在开启光追时占用 9.8GB，已接近上限，若目标为 4K 光追或本地大模型推理，应选 16GB 显存起的 RTX 4070 Ti SUPER / RTX 4080 SUPER。"},{"id":"c-040","doc":"match-GPU-01","title":"显卡选型与显存匹配","cat":"搭配","dev":["GPU-01","VRAM-01"],"sec":"显卡升级路径","kw":"搭配 最优选 显卡 显存 选型 分辨率 光追 4K 升级 容量 12GB","text":"## 显卡升级路径\n在 R7 7800X3D 平台上，RTX 4060 → RTX 4070 → RTX 4070 Ti SUPER 的 2K 帧率约为 96 / 132 / 158fps；到 RTX 4080 SUPER 时 CPU 在 2K 下开始限制发挥，需同步考虑 4K 显示器才能体现价值。"},{"id":"c-041","doc":"match-BUD-01","title":"预算分档与电源余量校核","cat":"搭配","dev":["PSU-01"],"sec":"三档配置建议","kw":"搭配 最优选 预算 分档 电源 650W 够不够 余量 校核 主流 入门 旗舰 配置","text":"## 三档配置建议\n入门档 R5 7500F × RTX 4060（1080p，约 285W）；主流档 R7 7800X3D × RTX 4070（2K，约 428W）；旗舰档 R7 7800X3D × RTX 4080 SUPER（4K，约 574W）。三档共用 B650 + DDR5-6000 32GB 平台，只换 CPU 与显卡。"},{"id":"c-042","doc":"match-BUD-01","title":"预算分档与电源余量校核","cat":"搭配","dev":["PSU-01"],"sec":"电源校核","kw":"搭配 最优选 预算 分档 电源 650W 够不够 余量 校核 主流 入门 旗舰 配置 够不够 650W 电源余量 额定功率 75% 瞬时峰值 校核 合规","text":"## 电源校核\n整机满载功耗建议不超过电源额定功率的 75%，显卡瞬时峰值另留约 20% 余量。650W 金牌对应上限 487.5W：主流档 428W 合规；进阶档 512W 已越线，必须换 750W；旗舰档 574W 建议 850W。因此「650W 电源够不够」的答案是：当前 7800X3D × RTX 4070 够用，升级到 4070 Ti SUPER 及以上就不够。"}],"pairs":[{"cpu":"R5 7500F","gpu":"RTX 4060","use":"1080p 高画质 · 预算优先","fps":96,"bottleneck":"均衡（略 GPU 受限）","watt":285,"psu":"550W","score":4.0,"verdict":"预算最优选"},{"cpu":"R5 7500F","gpu":"RTX 4070","use":"1080p 高帧 / 2K 入门","fps":122,"bottleneck":"1080p CPU 受限","watt":340,"psu":"600W","score":4.0,"verdict":"省钱但不均衡"},{"cpu":"R7 7700","gpu":"RTX 4070","use":"2K 高画质 · 均衡","fps":128,"bottleneck":"均衡","watt":362,"psu":"650W","score":4.0,"verdict":"次优均衡方案"},{"cpu":"R7 7800X3D","gpu":"RTX 4070","use":"2K 高帧 · 当前配置单","fps":132,"bottleneck":"均衡（2K 下 GPU 优先）","watt":428,"psu":"650W","score":5.0,"verdict":"★ 综合最优选：2K 游戏帧率与功耗、预算三者最平衡"},{"cpu":"R7 7800X3D","gpu":"RTX 4070 Ti SUPER","use":"2K 极致 / 4K 入门","fps":158,"bottleneck":"均衡","watt":512,"psu":"750W","score":4.5,"verdict":"进阶最优选"},{"cpu":"R7 7800X3D","gpu":"RTX 4080 SUPER","use":"4K 高画质 / 光追","fps":186,"bottleneck":"GPU 受限","watt":574,"psu":"850W","score":3.5,"verdict":"旗舰方案，溢价明显"},{"cpu":"R9 7900X","gpu":"RTX 4070","use":"渲染 / 生产力优先","fps":126,"bottleneck":"游戏 GPU 受限","watt":486,"psu":"750W","score":3.5,"verdict":"生产力最优选，游戏不划算"},{"cpu":"R9 7900X","gpu":"RTX 4080 SUPER","use":"4K + 重负载渲染全能","fps":188,"bottleneck":"均衡","watt":652,"psu":"850W","score":3.0,"verdict":"全能但整机成本最高"}],"stats":{"nodes":19,"edges":22,"chunks":42,"docs":17,"devTagged":38,"pairs":8,"groups":6}}</script>
+<script>
+const D=JSON.parse(document.getElementById('payload').textContent),M=D.meta;
+const TYPE=M.types,ATTR=M.attrs,VC=M.colors,CATS=M.cats;
+const VW=1160,VH=760;
+const $=id=>document.getElementById(id);
+const SVGNS='http://www.w3.org/2000/svg';
+const el=(n,a)=>{const e=document.createElementNS(SVGNS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cut=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+const ix=new Map(D.nodes.map((n,i)=>[n.id,i]));
+const fill=(tpl,name)=>tpl.replace(/\{name\}/g,name);
+
+/* ---------- theme copy ---------- */
+document.title=M.title;$('h1').textContent=M.title;$('sub').textContent=M.sub;
+$('graphTitle').textContent=M.graphTitle;$('graphhint').textContent=M.graphHint;
+$('search').placeholder=M.searchHint;$('q').placeholder=M.qPlaceholder;
+$('qaLabel').textContent=M.qaLabel;$('answerLabel').textContent=M.answerLabel;
+$('histLabel').textContent=M.histLabel;$('histHint').textContent=M.histHint;
+$('infoBtn').textContent=M.modalTitle;
+$('modalTitle').innerHTML=esc(M.modalTitle)+' <span>'+esc(M.modalSub)+'</span>';
+$('listTitle').innerHTML=esc(M.listTitle)+' <span>'+esc(M.listSub)+'</span>';
+$('pairTitle').innerHTML=esc(M.pairTitle)+' <span>'+esc(M.pairSub)+'</span>';
+$('footer').innerHTML=M.footer;$('notice').innerHTML=M.notice;$('info').innerHTML=M.infoHtml;
+$('voltf').innerHTML=M.groups.map(g=>`<label class="chk"><input type="checkbox" data-g="${esc(g)}" checked> ${esc(g)}</label>`).join(' ');
+$('badges').innerHTML=[['配置规模',D.stats.nodes+' 项 / '+D.stats.groups+' 组 / '+D.stats.edges+' 连接'],
+                       ['语料',D.stats.docs+' 文档 / '+D.stats.chunks+' chunks'],
+                       ['设备标注片段',D.stats.devTagged+' 条'],...M.badgeExtra]
+                      .map(([a,b])=>`<span class="badge">${a} <b>${b}</b></span>`).join('');
+$('legend').innerHTML=Object.entries(VC).map(([v,c])=>`<span><i class="dot" style="background:${c.f};border:1.5px solid ${c.s}"></i>${esc(v)}</span>`).join('')+'<span>'+M.legendNote+'</span>';
+
+/* ---------- configuration-list graph ---------- */
+const svg=$('topo'),VG=$('viewport'),GB=$('bands'),GE=$('edges'),GN=$('nodes');
+svg.setAttribute('aria-label',M.graphAria);
+const P=D.nodes.map(n=>({x:n.x,y:n.y})),INIT=D.nodes.map(n=>({x:n.x,y:n.y}));
+let view={x:0,y:0,k:1},nodeEls=[],edgeEls=[],bandEls=[],sel=null,busy=false,timer=null;
+function apply(){
+ VG.setAttribute('transform',`translate(${view.x},${view.y}) scale(${view.k})`);
+ $('graphhint').textContent=`${M.dragHint} ${view.k.toFixed(1)}×`;
+}
+function edgeD(ia,ib){
+ const a=P[ia],b=P[ib],dx=b.x-a.x,s=dx>=0?1:-1;
+ if(Math.abs(dx)<40){
+  const bow=70;
+  return `M${a.x},${a.y+40} C${a.x+bow*s},${a.y+40} ${b.x+bow*s},${b.y-40} ${b.x},${b.y-40}`;
+ }
+ const x1=a.x+80*s,x2=b.x-80*s,mx=(x1+x2)/2;
+ return `M${x1},${a.y} C${mx},${a.y} ${mx},${b.y} ${x2},${b.y}`;
+}
+function syncEdges(i){
+ edgeEls.forEach(e=>{
+  if(i!==undefined&&e.a!==D.nodes[i].id&&e.b!==D.nodes[i].id)return;
+  e.el.setAttribute('d',edgeD(ix.get(e.a),ix.get(e.b)));
+ });
+}
+D.edges.forEach(([a,b])=>{
+ const ia=ix.get(a),ib=ix.get(b);if(ia===undefined||ib===undefined)return;
+ const p=el('path',{d:edgeD(ia,ib),class:'edge','vector-effect':'non-scaling-stroke'});
+ GE.appendChild(p);edgeEls.push({el:p,a,b});
+});
+M.groups.forEach((g,gi)=>{
+ const cx=M.colX[gi],c=VC[g]||{s:'#64748b',f:'#f8fafc'};
+ const bg=el('g',{'data-band':gi});
+ bg.appendChild(el('rect',{x:cx-88,y:96,width:176,height:632,rx:14,class:'band'+(gi%2?' alt':'')+' clickable','data-open':g}));
+ bg.appendChild(el('rect',{x:cx-88,y:96,width:176,height:34,rx:14,fill:c.f,opacity:.6,class:'clickable','data-open':g}));
+ const t=el('text',{x:cx,y:134,class:'band-hd','data-open':g});t.textContent=String(gi+1).padStart(2,'0')+'  '+g;bg.appendChild(t);
+ const s=el('text',{x:cx,y:157,class:'band-sub','data-open':g});s.textContent=cut(M.groupDesc[g]||'',22);bg.appendChild(s);
+ bg.appendChild(el('line',{x1:cx-70,y1:174,x2:cx+70,y2:174,class:'band-rule'}));
+ GB.appendChild(bg);bandEls.push(bg);
+ if(gi<M.groups.length-1){
+  const mx=(M.colX[gi]+M.colX[gi+1])/2;
+  GB.appendChild(el('path',{d:`M${mx-5},402 L${mx+3},410 L${mx-5},418`,class:'chain'}));
+ }
+});
+D.nodes.forEach((n,i)=>{
+ const c=VC[n.volt]||{s:'#64748b',f:'#f8fafc'};
+ const g=el('g',{class:'tn','data-i':i,transform:`translate(${P[i].x},${P[i].y})`});
+ g.appendChild(el('rect',{x:-80,y:-40,width:160,height:80,rx:10,class:'cardbg'}));
+ g.appendChild(el('rect',{x:-80,y:-30,width:4,height:60,rx:2,class:'accent',fill:c.s}));
+ const a=el('text',{x:-68,y:-16,class:'c1'});a.textContent=cut(n.label,10);g.appendChild(a);
+ const b=el('text',{x:70,y:-16,class:'cid'});b.textContent=n.id;g.appendChild(b);
+ const d=el('text',{x:-68,y:4,class:'c2'});d.textContent=cut(n.sub,18);g.appendChild(d);
+ const e=el('text',{x:-68,y:23,class:'c3'});e.textContent=cut(n.spec,22);g.appendChild(e);
+ const ti=el('title',{});ti.textContent=`${n.name} · ${TYPE[n.type]||n.type} · ${n.group} · ${n.id}（可拖动）`;g.appendChild(ti);
+ GN.appendChild(g);nodeEls.push(g);
+});
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();const mx=(e.clientX-r.left)/r.width*VW,my=(e.clientY-r.top)/r.height*VH;const old=view.k,nk=Math.max(.5,Math.min(4,old*(e.deltaY<0?1.2:1/1.2)));view.x=mx-(mx-view.x)*(nk/old);view.y=my-(my-view.y)*(nk/old);view.k=nk;apply();},{passive:false});
+let dragView=null,dragNode=null;
+svg.addEventListener('mousedown',e=>{
+ const g=e.target.closest('.tn');
+ if(g)dragNode={i:+g.dataset.i,sx:e.clientX,sy:e.clientY,ox:P[+g.dataset.i].x,oy:P[+g.dataset.i].y,moved:false};
+ else if(!e.target.closest('[data-open]'))dragView={sx:e.clientX,sy:e.clientY,x:view.x,y:view.y};
+ else return;
+ svg.classList.add('dragging');e.preventDefault();
+});
+window.addEventListener('mousemove',e=>{
+ const r=svg.getBoundingClientRect();
+ if(dragNode){
+  if(Math.abs(e.clientX-dragNode.sx)+Math.abs(e.clientY-dragNode.sy)>3)dragNode.moved=true;
+  if(dragNode.moved){
+   const dx=(e.clientX-dragNode.sx)/r.width*VW/view.k,dy=(e.clientY-dragNode.sy)/r.height*VH/view.k;
+   P[dragNode.i].x=Math.max(80,Math.min(VW-80,dragNode.ox+dx));
+   P[dragNode.i].y=Math.max(60,Math.min(VH-50,dragNode.oy+dy));
+   nodeEls[dragNode.i].setAttribute('transform',`translate(${P[dragNode.i].x},${P[dragNode.i].y})`);
+   syncEdges(dragNode.i);
+  }
+ }else if(dragView){
+  view.x=dragView.x+(e.clientX-dragView.sx)/r.width*VW;
+  view.y=dragView.y+(e.clientY-dragView.sy)/r.height*VH;apply();
+ }
+});
+window.addEventListener('mouseup',()=>{
+ if(dragNode&&!dragNode.moved)selectNode(dragNode.i,false);
+ dragNode=null;dragView=null;svg.classList.remove('dragging');
+});
+GB.addEventListener('click',e=>{
+ const t=e.target.closest('[data-open]');if(!t)return;
+ openList(t.getAttribute('data-open'));
+});
+function markEdges(){
+ edgeEls.forEach(e=>{
+  e.el.classList.remove('on','off');
+  if(sel!==null){const id=D.nodes[sel].id;e.el.classList.add((e.a===id||e.b===id)?'on':'off');}
+ });
+}
+function center(i){view.k=1.5;view.x=VW/2-P[i].x*view.k;view.y=VH/2-P[i].y*view.k;apply();}
+$('zin').onclick=()=>{view.k=Math.min(4,view.k*1.25);apply();};
+$('zout').onclick=()=>{view.k=Math.max(.5,view.k/1.25);apply();};
+$('zreset').onclick=()=>{view={x:0,y:0,k:1};apply();};
+$('zlayout').onclick=()=>{P.forEach((p,i)=>{p.x=INIT[i].x;p.y=INIT[i].y;nodeEls[i].setAttribute('transform',`translate(${p.x},${p.y})`);});syncEdges();};
+function filterGraph(){
+ const on=new Set([...document.querySelectorAll('[data-g]:checked')].map(c=>c.dataset.g));
+ nodeEls.forEach((g,i)=>g.style.display=on.has(D.nodes[i].group)?'':'none');
+ bandEls.forEach((b,i)=>b.style.display=on.has(M.groups[i])?'':'none');
+ edgeEls.forEach(e=>{const na=D.nodes[ix.get(e.a)],nb=D.nodes[ix.get(e.b)];e.el.style.display=(on.has(na.group)&&on.has(nb.group))?'':'none';});
+}
+document.querySelectorAll('[data-g]').forEach(c=>c.onchange=filterGraph);
+function locate(){const s=$('search').value.trim().toLowerCase();if(!s)return;nodeEls.forEach(g=>g.classList.remove('found'));const i=D.nodes.findIndex(n=>n.id.toLowerCase().includes(s)||n.name.toLowerCase().includes(s)||n.label.toLowerCase().includes(s));if(i<0){$('dmeta').textContent='未找到匹配配置';return;}nodeEls[i].classList.add('found');selectNode(i,true);}
+
+/* ---------- modals: BOM list + best-match matrix ---------- */
+function closeAll(){document.querySelectorAll('.modal').forEach(m=>m.hidden=true);}
+function openList(focusGroup){
+ $('listBody').innerHTML='<div class="bestline plain">'+esc(M.listBest)+'</div>'+M.groups.map((g,gi)=>{
+  const rows=D.nodes.filter(n=>n.group===g);
+  return `<div class="gl-h" data-grow="${esc(g)}">${String(gi+1).padStart(2,'0')} ${esc(g)} <small>${esc(M.groupDesc[g]||'')} · ${rows.length} 项</small></div>`+
+   '<table class="lst"><tr><th>#</th><th>配置项</th><th>编号</th><th>关键参数</th><th>操作</th></tr>'+
+   rows.map(n=>`<tr><td>${n.seq}</td><td>${esc(n.name)}</td><td class="pid">${esc(n.id)}</td><td>${esc(n.spec||'—')}</td><td><button class="loc" data-locate="${esc(n.id)}">定位</button></td></tr>`).join('')+'</table>';
+ }).join('');
+ $('listModal').hidden=false;
+ if(focusGroup){const h=[...$('listBody').querySelectorAll('[data-grow]')].find(x=>x.dataset.grow===focusGroup);if(h)$('listBody').scrollTop=h.offsetTop-10;}
+ $('listBody').querySelectorAll('[data-locate]').forEach(b=>b.onclick=()=>{const j=ix.get(b.dataset.locate);closeAll();if(j!==undefined)selectNode(j,true);});
+}
+function openPairs(){
+ $('pairBody').innerHTML='<div class="bestline">'+esc(M.pairBest)+'</div>'+
+  '<table class="pt"><tr>'+M.pairCols.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr>'+
+  D.pairs.map(p=>{
+   const vals=[p.cpu,p.gpu,p.use,p.fps+'fps',p.bottleneck,p.watt+'W',p.psu,p.score+'/5',p.verdict];
+   return `<tr${p.verdict.indexOf('★')>=0?' class="best"':''}>`+vals.map(v=>`<td>${esc(v)}</td>`).join('')+'</tr>';
+  }).join('')+'</table><div class="pnote">'+esc(M.pairNote)+'</div>';
+ $('pairModal').hidden=false;
+}
+$('openList').onclick=()=>openList();
+$('openPairs').onclick=openPairs;
+document.querySelectorAll('.openinfo').forEach(b=>b.onclick=()=>{$('modal').hidden=false;});
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.hidden=true;}));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').hidden=true);
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
+
+/* ---------- detail ---------- */
+function selectNode(i,doCenter){
+ sel=i;const n=D.nodes[i];
+ nodeEls.forEach((g,j)=>g.classList.toggle('sel',j===i));markEdges();
+ $('dmeta').textContent=`${n.id} · ${n.group} 第 ${n.seq} 项 · 连接 ${n.nb.length} 个 · 关联文档 ${n.docs.length} 份`;
+ let html=`<h3>${esc(n.name)}</h3><div class="pid">${esc(n.id)} · ${TYPE[n.type]||n.type}</div><table class="kv">`;
+ html+=`<tr><td>${esc(M.voltLabel)}</td><td>${esc(n.group)}</td></tr><tr><td>配置类型</td><td>${TYPE[n.type]||n.type}</td></tr>`;
+ for(const k in n.attrs)html+=`<tr><td>${ATTR[k]||k}</td><td>${esc(n.attrs[k])}</td></tr>`;
+ html+='</table><div class="sec-t">'+esc(M.neighborLabel)+'</div><div class="chips">';
+ html+=n.nb.length?n.nb.map(id=>`<span class="chip" data-jump="${esc(id)}">${esc(id)}</span>`).join(''):'<span class="empty">无</span>';
+ html+='</div><div class="sec-t">'+esc(M.docLabel)+'</div><div class="chips">';
+ html+=n.docs.length?n.docs.map(d=>`<span class="chip doc" data-doc="${esc(d.doc)}">${esc(d.title)} · ${esc(d.cat)} · ${d.n}片段</span>`).join(''):`<span class="empty">${esc(M.docEmpty)}</span>`;
+ html+='</div>';
+ const dc=D.chunks.filter(c=>c.dev.includes(n.id)&&c.cat==='故障');
+ if(dc.length){html+='<div class="sec-t">故障与排查记录</div>';html+=dc.slice(0,4).map(c=>`<div style="padding:2px 0">· ${esc(c.sec)} <span class="pid">${esc(c.id)}</span></div>`).join('');}
+ html+='<div class="sec-t">CPU × 显卡 推荐搭配</div><div class="chips">';
+ const pp=D.pairs.filter(p=>n.id==='CPU-01'||n.id==='GPU-01'||n.id==='PSU-01'||n.id==='VRAM-01').slice(0,3);
+ html+=pp.map(p=>`<span class="chip pair" data-pair>${esc(p.cpu)} × ${esc(p.gpu)} · ${p.fps}fps · ${p.watt}W</span>`).join('')+
+        `<span class="chip pair" data-pair>查看全部 ${D.pairs.length} 组搭配方案 →</span>`;
+ html+='</div>';
+ $('detail').innerHTML=html;
+ $('detail').querySelectorAll('[data-jump]').forEach(c=>c.onclick=()=>{const j=ix.get(c.dataset.jump);if(j!==undefined)selectNode(j,true);});
+ $('detail').querySelectorAll('[data-doc]').forEach(c=>c.onclick=()=>{const c2=D.chunks.find(x=>x.doc===c.dataset.doc);if(c2){$('cites').innerHTML=`<div class="cite-lab">文档原文预览 · ${esc(c2.doc)}</div><details class="cite" open><summary>${esc(c2.title)} · ${esc(c2.sec)}</summary><pre>${esc(c2.text)}</pre></details>`;}});
+ $('detail').querySelectorAll('[data-pair]').forEach(c=>c.onclick=openPairs);
+ $('sugs').innerHTML=M.sugs.map(q=>`<span class="chip" data-q="${esc(fill(q,n.name))}">${esc(fill(q,n.name))}</span>`).join('');
+ $('sugs').querySelectorAll('[data-q]').forEach(c=>c.onclick=()=>{$('q').value=c.dataset.q;});
+ if(!$('q').value.trim())$('q').value=fill(M.defaultQ,n.name);
+ if(doCenter)center(i);
+}
+
+/* ---------- retrieval ---------- */
+function grams(s){s=(s||'').replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g,'');const o=[];for(let i=0;i<s.length;i++){o.push([s[i],.25]);if(i<s.length-1)o.push([s.slice(i,i+2),1]);}return o;}
+function addGrams(t,s,w){grams(s).forEach(([g,x])=>t[g]=(t[g]||0)+x*w);}
+function expandQ(q){let ex='';for(const[r,w]of M.qSyn){if(new RegExp(r).test(q))ex+=' '+w;}return ex;}
+const DF={},TV=D.chunks.map(c=>{const t={};addGrams(t,c.title+' '+c.sec+' '+c.text,1);addGrams(t,c.kw||'',M.kwWeight);Object.keys(t).forEach(g=>DF[g]=(DF[g]||0)+1);return t;});
+const IDF={},NC=D.chunks.length;for(const g in DF)IDF[g]=Math.log(1+(NC-DF[g]+.5)/(DF[g]+.5));
+const VECS=TV.map(t=>{const v={};let n=0;for(const g in t){v[g]=(1+Math.log(t[g]))*(IDF[g]||0);n+=v[g]*v[g];}return{v,n:Math.sqrt(n)||1};});
+function search(q,dev){
+ const qt={};addGrams(qt,q,1);addGrams(qt,expandQ(q),M.qSynWeight);const qv={};let qn=0;
+ for(const g in qt){const w=(1+Math.log(qt[g]))*(IDF[g]||Math.log(1+NC));qv[g]=w;qn+=w*w;}qn=Math.sqrt(qn)||1;
+ const out=D.chunks.map((c,i)=>{const{v,n}=VECS[i];let dot=0;for(const g in qv)if(v[g])dot+=qv[g]*v[g];const base=dot/(qn*n);const hit=!!dev&&c.dev.includes(dev);return{i,base,score:hit?base*1.5:base,hit};});
+ out.sort((a,b)=>b.score-a.score);return out.slice(0,4);
+}
+function validHits(hits){const top=Math.max(...hits.map(h=>h.base));if(top<M.threshold)return[];const th=Math.max(M.threshold,top*M.relCut);return hits.filter(h=>h.base>=th);}
+function clean(t){return t.split('\n').map(s=>s.trim()).filter(s=>s&&!s.startsWith('##')).map(s=>s.replace(/^[-*]\s*/,'')).filter(Boolean);}
+function intentOf(q){for(const[r,c]of M.intentRules){if(new RegExp(r).test(q))return c;}return '';}
+function compose(q,hits,n){
+ const valid=validHits(hits);
+ if(!valid.length)return `${M.noCover}\n\n已在全库 ${D.chunks.length} 条片段中检索「${q}」，未找到相关性达标的依据。按项目约束，只能引用给定资料、查不到就明确说明，不自行编造型号、参数或跑分。`;
+ const intent=intentOf(q);
+ const order=intent?[intent,...CATS.filter(c=>c!==intent)]:CATS;
+ const parts=[],seen=new Set();let used=0;
+ order.forEach(cat=>{
+  if(seen.has(cat)||used>=3)return;seen.add(cat);
+  const hs=valid.filter(h=>D.chunks[h.i].cat===cat);if(!hs.length)return;
+  const c=D.chunks[hs[0].i];const lines=clean(c.text).slice(0,4);
+  parts.push(`【${cat}】${c.title} · ${c.sec}\n${lines.join('；')}。`);used++;
+ });
+ const ctx=n?`已装配 ${n.name}（${n.id}，${n.group} 第 ${n.seq} 项）的设备上下文与 ${n.nb.length} 个装机连接。\n\n`:'';
+ return ctx+parts.join('\n\n')+`\n\n以上结论均来自检索命中的 ${valid.length} 条片段，引用见下方卡片；未命中的内容不作推断。${M.answerTail}`;
+}
+function pipeline(q,hits,n,answer){
+ const valid=validHits(hits);
+ const p1=n?`<code>${esc(n.id)}</code> · ${esc(n.name)} · ${esc(n.group)} · 属性 ${Object.keys(n.attrs).length} 项 · 装机连接 ${n.nb.length} 个：<code>${esc(n.nb.slice(0,8).join(', '))}${n.nb.length>8?' …':''}</code>`:'未选中配置，仅做通用语料检索。';
+ const vset=new Set(valid.map(h=>h.i));
+ const p2=`<div>扫描 <code>${D.chunks.length}</code> 条 chunk：标题/正文全权重，同义词 <code>kw</code> ×${M.kwWeight}；查询侧按规则做同义扩展 ×${M.qSynWeight}。按余弦相关度排序，命中 <code>device_ids</code> 的片段 ×1.5 加权，取 topK=4：</div>`+hits.map((h,j)=>{const c=D.chunks[h.i];return `<div class="hitrow"><span class="score">${h.score.toFixed(3)}</span><span>${j+1}. <code>${esc(c.id)}</code> ${esc(c.title)} · ${esc(c.sec)} <span class="tag">${esc(c.cat)}</span>${h.hit?'<span class="tag dev">设备命中 ×1.5</span>':''}${!vset.has(h.i)?'<span class="tag">未达阈值</span>':''}</span></div>`;}).join('');
+ const p3=`系统提示（只允许引用给定资料）+ 设备上下文 + ${valid.length} 条命中片段，共约 <code>${valid.reduce((s,h)=>s+D.chunks[h.i].text.length,0)}</code> 字；片段 id：<code>${valid.map(h=>D.chunks[h.i].id).join(', ')||'无'}</code>。`;
+ const p4=`抽取式拼装（演示替代）：按「${CATS.join(' → ')}」组织命中片段正文；意图识别为「${esc(intentOf(q)||'综合')}」。输出 ${answer.length} 字。`;
+ const p5=`citation ${valid.length} 条（可展开原文）；highlight ${new Set([n?n.id:'',...valid.flatMap(h=>D.chunks[h.i].dev)].filter(Boolean)).size} 个配置项，图上高亮 3 秒。`;
+ const items=[['① 设备上下文装配',p1],['② 检索召回（词项索引 + metadata 加权）',p2],['③ Prompt 组装',p3],['④ 答案生成',p4],['⑤ 引用与高亮',p5]];
+ $('pipe').innerHTML='<div class="pipe">'+items.map(([t,d],i)=>`<details${i<2?' open':''}><summary>${t}</summary><div class="pd">${d}</div></details>`).join('')+'</div>';
+}
+function highlight(hits,n){
+ const ids=new Set([n?n.id:'',...validHits(hits).flatMap(h=>D.chunks[h.i].dev)].filter(Boolean));
+ nodeEls.forEach((g,i)=>{const id=D.nodes[i].id;g.classList.toggle('hl',ids.has(id));g.classList.toggle('dim',!ids.has(id));});
+ setTimeout(()=>nodeEls.forEach(g=>g.classList.remove('hl','dim')),3000);
+}
+function renderCites(hits){
+ const valid=validHits(hits);
+ $('cites').innerHTML=valid.length?'<div class="cite-lab">引用来源 · 点击展开真实 chunk 原文</div>'+valid.map(h=>{const c=D.chunks[h.i];return `<details class="cite"><summary><code>${esc(c.id)}</code> ${esc(c.title)} · ${esc(c.sec)} · ${esc(c.cat)} · ${h.score.toFixed(3)}</summary><pre>${esc(c.text)}</pre></details>`;}).join(''):'';
+}
+
+/* ---------- history ---------- */
+const HK='v0-pc-bom-demo-history';
+function loadHist(){try{const v=JSON.parse(localStorage.getItem(HK));if(Array.isArray(v))return v;}catch(e){}return null;}
+function sampleHist(){const ns=D.nodes.filter(n=>n.docs.length>0).slice(0,5);return ns.map((n,i)=>({t:'示例',dev:n.id,q:`${n.name}${M.histQs[i%M.histQs.length]}`,hits:4}));}
+let HIST=loadHist()||sampleHist();
+function saveHist(){try{localStorage.setItem(HK,JSON.stringify(HIST.slice(0,40)));}catch(e){}}
+function renderHist(){
+ $('hist').innerHTML='<table class="h"><tr><th>时间</th><th>配置项</th><th>问题</th><th>命中</th></tr>'+HIST.slice(0,14).map((r,i)=>`<tr><td style="white-space:nowrap;color:var(--muted)">${esc(r.t)}</td><td class="pid">${esc(r.dev||'—')}</td><td class="q-link" data-h="${i}">${esc(r.q)}</td><td>${r.hits}</td></tr>`).join('')+'</table>';
+ $('hist').querySelectorAll('[data-h]').forEach(c=>c.onclick=()=>{const r=HIST[+c.dataset.h];$('q').value=r.q;const j=ix.get(r.dev);if(j!==undefined)selectNode(j,true);run(r.q);});
+}
+
+/* ---------- ask ---------- */
+function run(q){
+ if(busy)return;q=(q||$('q').value).trim();if(!q)return;
+ busy=true;$('send').disabled=true;
+ const n=sel!==null?D.nodes[sel]:null;
+ const hits=search(q,n?n.id:null);
+ const answer=compose(q,hits,n);
+ pipeline(q,hits,n,answer);highlight(hits,n);
+ $('cites').innerHTML='';
+ $('answer').parentNode.querySelectorAll('.latency').forEach(x=>x.remove());
+ const A=$('answer');A.textContent='';let i=0;
+ clearInterval(timer);timer=setInterval(()=>{
+  i+=3;A.textContent=answer.slice(0,i);
+  if(i>=answer.length){clearInterval(timer);renderCites(hits);const d=document.createElement('div');d.className='latency';d.textContent=`首字 ~1.2s · 检索 ${D.chunks.length} 条 chunk · 引用 ${validHits(hits).length} 条 · 示例指标`;A.after(d);busy=false;$('send').disabled=false;}
+ },14);
+ const now=new Date();HIST.unshift({t:`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`,dev:n?n.id:'—',q,hits:validHits(hits).length});saveHist();renderHist();
+}
+$('send').onclick=()=>run();
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')run();});
+$('go').onclick=locate;
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter')locate();});
+$('demo').onclick=()=>{
+ if(busy)return;const j=ix.get('CPU-01');selectNode(j>=0?j:0,true);$('q').value=M.demoQ;setTimeout(()=>run(),350);
+};
+apply();renderHist();selectNode(ix.get('CPU-01')>=0?ix.get('CPU-01'):0,false);
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{"qid":"G01","question":"110kV第1间隔断路器的额定电流是多少？","device_id":"CB-110-001","expect_keywords":["1250A"],"expect_doc":"ledger-CB-110-001","related_devices":["CB-110-001"]}
+{"qid":"G02","question":"110kV第1间隔断路器的型号是什么？","device_id":"CB-110-001","expect_keywords":["LW36-110"],"expect_doc":"ledger-CB-110-001","related_devices":["CB-110-001"]}
+{"qid":"G03","question":"1号主变压器的额定容量是多少？","device_id":"T-110-01","expect_keywords":["50MVA"],"expect_doc":"ledger-T-110-01","related_devices":["T-110-01"]}
+{"qid":"G04","question":"35kV第1间隔断路器的型号是什么？","device_id":"CB-35-001","expect_keywords":["LW36-35"],"expect_doc":"ledger-CB-35-001","related_devices":["CB-35-001"]}
+{"qid":"G05","question":"10kV第1间隔断路器的额定电流是多少？","device_id":"CB-10-001","expect_keywords":["1250A"],"expect_doc":"ledger-CB-10-001","related_devices":["CB-10-001"]}
+{"qid":"G06","question":"2号主变压器的电压变比是多少？","device_id":"T-110-02","expect_keywords":["110/35/10kV"],"expect_doc":"ledger-T-110-02","related_devices":["T-110-02"]}
+{"qid":"G07","question":"110kV第2间隔断路器的额定电流是多少？","device_id":"CB-110-002","expect_keywords":["1250A"],"expect_doc":"ledger-CB-110-002","related_devices":["CB-110-002"]}
+{"qid":"G08","question":"35kV第2间隔断路器的型号是什么？","device_id":"CB-35-002","expect_keywords":["LW36-35"],"expect_doc":"ledger-CB-35-002","related_devices":["CB-35-002"]}
+{"qid":"G09","question":"高压断路器导电回路的运行温度限值是多少？","device_id":"","expect_keywords":["75℃"],"expect_doc":"rule-001","related_devices":[]}
+{"qid":"G10","question":"电力变压器的日常巡视周期是怎么规定的？","device_id":"","expect_keywords":["每周不少于一次"],"expect_doc":"rule-002","related_devices":[]}
+{"qid":"G11","question":"隔离开关主回路电阻的合格标准是什么？","device_id":"","expect_keywords":["1.2 倍"],"expect_doc":"rule-003","related_devices":[]}
+{"qid":"G12","question":"断路器 SF6 气体微水含量的运行上限是多少？","device_id":"","expect_keywords":["300μL/L"],"expect_doc":"rule-010","related_devices":[]}
+{"qid":"G13","question":"有效接地系统变电站的接地电阻要求是多少？","device_id":"","expect_keywords":["0.5Ω"],"expect_doc":"rule-011","related_devices":[]}
+{"qid":"G14","question":"倒闸操作必须遵守什么基本制度？","device_id":"","expect_keywords":["操作票"],"expect_doc":"rule-012","related_devices":[]}
+{"qid":"G15","question":"110kV第1间隔断路器有哪些缺陷记录？","device_id":"CB-110-001","expect_keywords":["机构渗漏"],"expect_doc":"defect-CB-110-001","related_devices":["CB-110-001"]}
+{"qid":"G16","question":"110kV第1间隔断路器上次缺陷是怎么处理的？","device_id":"CB-110-001","expect_keywords":["更换密封件"],"expect_doc":"defect-CB-110-001","related_devices":["CB-110-001"]}
+{"qid":"G17","question":"1号主变压器出现过什么缺陷？","device_id":"T-110-01","expect_keywords":["机构渗漏"],"expect_doc":"defect-T-110-01","related_devices":["T-110-01"]}
+{"qid":"G18","question":"2号主变压器有哪些缺陷和处理情况？","device_id":"T-110-02","expect_keywords":["接头发热"],"expect_doc":"defect-T-110-02","related_devices":["T-110-02"]}
+{"qid":"G19","question":"110kV第1间隔隔离开关的缺陷历史是什么？","device_id":"DS-110-001","expect_keywords":["机构渗漏"],"expect_doc":"defect-DS-110-001","related_devices":["DS-110-001"]}
+{"qid":"G20","question":"35kV第1间隔断路器记录过什么缺陷？","device_id":"CB-35-001","expect_keywords":["分合闸异常"],"expect_doc":"defect-CB-35-001","related_devices":["CB-35-001"]}

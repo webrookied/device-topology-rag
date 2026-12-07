@@ -1,0 +1,53 @@
+# ===== 敏感信息（绝不入库）=====
+.workbuddy/
+oled-test/src/secrets.h
+**/secrets.h
+!**/secrets.h.example
+**/.env
+**/.env.local
+!**/.env.local.example
+**/.env.*.local
+
+# ===== 依赖与构建产物 =====
+node_modules/
+dist/
+build/
+.pio/
+.pioenvs/
+.piolibdeps/
+backend/.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# ===== 大模型权重（GB 级，README 里写下载方式）=====
+models/
+*.gguf
+*.safetensors
+*.bin
+
+# ===== 日志与临时文件 =====
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+sse_raw*.txt
+.vite/
+
+# ===== 工作区/IDE =====
+.vscode/
+.idea/
+*.genie
+*.code-workspace
+
+# ===== 保留说明：以下文件故意入库 =====
+# secrets.h.example / .env.local.example 是模板，不含真实凭据
+# source 目录下的 .example 不被上面规则误伤
+
+# ===== 工具包与可重建数据 =====
+*.zip
+*.tar.gz
+*.sqlite
+!share-demo/payload.json
